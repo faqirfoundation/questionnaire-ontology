@@ -15,7 +15,7 @@ Alias: qo_question
 
 ## Inheritance
 
-* [dcterms_hasPart](dcterms_hasPart.md)
+* [dct_hasPart](dct_hasPart.md)
     * **qo_question**
 
 
@@ -82,7 +82,7 @@ description: Identifies the specific inquiry item referenced at a given position
   index.
 from_schema: https://ns.faqir.org/q-o
 rank: 1000
-is_a: dcterms_hasPart
+is_a: dct_hasPart
 domain: qo_OrderedQuestion
 slot_uri: qo:question
 alias: qo_question

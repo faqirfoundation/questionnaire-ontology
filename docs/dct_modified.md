@@ -1,6 +1,6 @@
 
 
-# Slot: dcterms_modified 
+# Slot: dct_modified 
 
 
 _The date and time when the entity was last updated._
@@ -9,8 +9,8 @@ _The date and time when the entity was last updated._
 
 
 
-URI: [dcterms:modified](http://purl.org/dc/terms/modified)
-Alias: dcterms_modified
+URI: [dct:modified](http://purl.org/dc/terms/modified)
+Alias: dct_modified
 
 <!-- no inheritance hierarchy -->
 
@@ -22,15 +22,15 @@ Alias: dcterms_modified
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [QoOrderedSection](QoOrderedSection.md) | A contextual wrapper that binds a thematic grouping of inquiry items to a spe... |  no  |
-| [QoOrderedQuestion](QoOrderedQuestion.md) | A contextual wrapper that binds an inquiry item to a specific sequence index ... |  no  |
 | [QoQuestionnaire](QoQuestionnaire.md) | A structured, reusable instrument or template composed of ordered items desig... |  yes  |
-| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  no  |
+| [QoOrderedSection](QoOrderedSection.md) | A contextual wrapper that binds a thematic grouping of inquiry items to a spe... |  no  |
+| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | A completed or partially completed instance containing recorded values collec... |  yes  |
 | [SarefProperty](SarefProperty.md) | Identifiable qualities of features of interest that can be target of devices,... |  no  |
-| [ProvEntity](ProvEntity.md) | An entity is a physical, digital, conceptual, or other kind of thing with som... |  no  |
+| [QoOrderedQuestion](QoOrderedQuestion.md) | A contextual wrapper that binds an inquiry item to a specific sequence index ... |  no  |
 | [QoAnswer](QoAnswer.md) | A recorded value, or selection provided in response to a specific inquiry ite... |  no  |
 | [QoQuestion](QoQuestion.md) | An individual inquiry item within an instrument that specifies an information... |  no  |
-| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | A completed or partially completed instance containing recorded values collec... |  yes  |
+| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  no  |
+| [ProvEntity](ProvEntity.md) | An entity is a physical, digital, conceptual, or other kind of thing with som... |  no  |
 
 
 
@@ -66,8 +66,8 @@ Alias: dcterms_modified
 
 | Mapping Type | Mapped Value |
 | ---  | ---  |
-| self | dcterms:modified |
-| native | qo:dcterms_modified |
+| self | dct:modified |
+| native | qo:dct_modified |
 
 
 
@@ -76,12 +76,12 @@ Alias: dcterms_modified
 
 <details>
 ```yaml
-name: dcterms_modified
+name: dct_modified
 description: The date and time when the entity was last updated.
 from_schema: https://ns.faqir.org/q-o
 rank: 1000
-slot_uri: dcterms:modified
-alias: dcterms_modified
+slot_uri: dct:modified
+alias: dct_modified
 domain_of:
 - prov_Entity
 range: datetime

@@ -78,8 +78,6 @@ URI: [saref:PropertyValue](https://saref.etsi.org/core/PropertyValue)
         
       SarefPropertyValue : fhir_valueReference
         
-      SarefPropertyValue : owl_versionInfo
-        
       SarefPropertyValue : prov_atTime
         
       SarefPropertyValue : prov_hadPrimarySource
@@ -109,6 +107,8 @@ URI: [saref:PropertyValue](https://saref.etsi.org/core/PropertyValue)
       SarefPropertyValue : rdfs_label
         
       SarefPropertyValue : saref_hasValue
+        
+      SarefPropertyValue : saref_hasVersion
         
       SarefPropertyValue : saref_isValueOfProperty
         
@@ -149,7 +149,7 @@ URI: [saref:PropertyValue](https://saref.etsi.org/core/PropertyValue)
 | [fhir_valueRatio](fhir_valueRatio.md) | 0..1 <br/> [FhirValueRatio](FhirValueRatio.md) | A relationship between two Quantity values expressed as a numerator and a den... | direct |
 | [fhir_valuePeriod](fhir_valuePeriod.md) | 0..1 <br/> [TimeInterval](TimeInterval.md) | A time period defined by a start and end date/time | direct |
 | [fhir_valueAttachment](fhir_valueAttachment.md) | 0..1 <br/> [Uriorcurie](Uriorcurie.md) | This type is for containing or referencing attachments - additional data cont... | direct |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | [OwlThing](OwlThing.md) |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | [OwlThing](OwlThing.md) |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | [OwlThing](OwlThing.md) |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | [OwlThing](OwlThing.md) |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | [OwlThing](OwlThing.md) |
@@ -492,19 +492,14 @@ attributes:
     range: uriorcurie
     required: false
     multivalued: false
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: saref_PropertyValue
     domain_of:
     - owl_Thing

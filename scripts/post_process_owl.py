@@ -3,7 +3,7 @@
 Post-processing script for LinkML-generated OWL output.
 1. Replaces 'schema1' prefix with 'schema'
 2. Replaces 'ssn1' prefix with 'ssn'
-3. Converts 'qo:xxx_yyy' resources into 'xxx:yyy' URIs (e.g., qo:prov_type -> prov:type)
+3. Converts 'qo:xxx_yyy' resources into 'xxx:yyy' URIs (e.g., qo:dct_type -> dct:type)
 """
 
 from pathlib import Path

@@ -23,38 +23,40 @@ URI: [prov:Organization](http://www.w3.org/ns/prov#Organization)
       FoafAgent <|-- ProvOrganization
         click FoafAgent href "../FoafAgent"
       
-      ProvOrganization : dcterms_creator
+      ProvOrganization : dct_creator
         
           
     
         
         
-        ProvOrganization --> "*" FoafAgent : dcterms_creator
+        ProvOrganization --> "*" FoafAgent : dct_creator
         click FoafAgent href "../FoafAgent"
     
 
         
-      ProvOrganization : dcterms_hasPart
+      ProvOrganization : dct_hasPart
         
           
     
         
         
-        ProvOrganization --> "*" OwlThing : dcterms_hasPart
+        ProvOrganization --> "*" OwlThing : dct_hasPart
         click OwlThing href "../OwlThing"
     
 
         
-      ProvOrganization : dcterms_isPartOf
+      ProvOrganization : dct_isPartOf
         
           
     
         
         
-        ProvOrganization --> "*" OwlThing : dcterms_isPartOf
+        ProvOrganization --> "*" OwlThing : dct_isPartOf
         click OwlThing href "../OwlThing"
     
 
+        
+      ProvOrganization : dct_type
         
       ProvOrganization : fhir_status
         
@@ -66,8 +68,6 @@ URI: [prov:Organization](http://www.w3.org/ns/prov#Organization)
         click SarefPropertyValue href "../SarefPropertyValue"
     
 
-        
-      ProvOrganization : owl_versionInfo
         
       ProvOrganization : prov_generatedAtTime
         
@@ -81,8 +81,6 @@ URI: [prov:Organization](http://www.w3.org/ns/prov#Organization)
         click ProvEntity href "../ProvEntity"
     
 
-        
-      ProvOrganization : prov_type
         
       ProvOrganization : prov_wasGeneratedBy
         
@@ -121,6 +119,8 @@ URI: [prov:Organization](http://www.w3.org/ns/prov#Organization)
     
 
         
+      ProvOrganization : saref_hasVersion
+        
       
 ```
 
@@ -139,15 +139,15 @@ URI: [prov:Organization](http://www.w3.org/ns/prov#Organization)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [prov_type](prov_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The attribute prov:type provides further typing information for any construct... | [FoafAgent](FoafAgent.md) |
-| [dcterms_hasPart](dcterms_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [FoafAgent](FoafAgent.md) |
-| [dcterms_isPartOf](dcterms_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | [FoafAgent](FoafAgent.md) |
+| [dct_type](dct_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The nature or genre of the resource | [FoafAgent](FoafAgent.md) |
+| [dct_hasPart](dct_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [FoafAgent](FoafAgent.md) |
+| [dct_isPartOf](dct_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | [FoafAgent](FoafAgent.md) |
 | [prov_generatedAtTime](prov_generatedAtTime.md) | * <br/> [Datetime](Datetime.md) | The time at which an entity was completely created and is available for use | [FoafAgent](FoafAgent.md) |
 | [fhir_status](fhir_status.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | A code specifying the state of the observation/procedure/questionnaire | [FoafAgent](FoafAgent.md) |
-| [dcterms_creator](dcterms_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | [FoafAgent](FoafAgent.md) |
+| [dct_creator](dct_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | [FoafAgent](FoafAgent.md) |
 | [saref_hasProperty](saref_hasProperty.md) | * <br/> [SarefProperty](SarefProperty.md) | Links a feature kind or a feature of interest to one of its properties | [FoafAgent](FoafAgent.md) |
 | [saref_hasPropertyValue](saref_hasPropertyValue.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | Links a feature kind, a feature of interest, or a property of interest, to a ... | [FoafAgent](FoafAgent.md) |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | [OwlThing](OwlThing.md) |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | [OwlThing](OwlThing.md) |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | [OwlThing](OwlThing.md) |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | [OwlThing](OwlThing.md) |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | [OwlThing](OwlThing.md) |
@@ -161,9 +161,9 @@ URI: [prov:Organization](http://www.w3.org/ns/prov#Organization)
 
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
-| [QoQuestionnaire](QoQuestionnaire.md) | [dcterms_creator](dcterms_creator.md) | range | [ProvOrganization](ProvOrganization.md) |
-| [QoSection](QoSection.md) | [dcterms_creator](dcterms_creator.md) | range | [ProvOrganization](ProvOrganization.md) |
-| [QoQuestion](QoQuestion.md) | [dcterms_creator](dcterms_creator.md) | range | [ProvOrganization](ProvOrganization.md) |
+| [QoQuestionnaire](QoQuestionnaire.md) | [dct_creator](dct_creator.md) | range | [ProvOrganization](ProvOrganization.md) |
+| [QoSection](QoSection.md) | [dct_creator](dct_creator.md) | range | [ProvOrganization](ProvOrganization.md) |
+| [QoQuestion](QoQuestion.md) | [dct_creator](dct_creator.md) | range | [ProvOrganization](ProvOrganization.md) |
 
 
 
@@ -236,10 +236,9 @@ exact_mappings:
 - openEHR:Organisation
 is_a: foaf_Agent
 attributes:
-  prov_type:
-    name: prov_type
-    description: The attribute prov:type provides further typing information for any
-      construct with an optional set of attribute-value pairs.
+  dct_type:
+    name: dct_type
+    description: The nature or genre of the resource.
     from_schema: https://ns.faqir.org/q-o
     exact_mappings:
     - rdf:type
@@ -247,8 +246,8 @@ attributes:
     narrow_mappings:
     - schema:procedureType
     rank: 1000
-    slot_uri: prov:type
-    alias: prov_type
+    slot_uri: dct:type
+    alias: dct_type
     owner: prov_Organization
     domain_of:
     - foaf_Agent
@@ -257,37 +256,37 @@ attributes:
     range: uriorcurie
     required: false
     multivalued: true
-  dcterms_hasPart:
-    name: dcterms_hasPart
+  dct_hasPart:
+    name: dct_hasPart
     description: A related resource that is included either physically or logically
       in the described resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:hasPart
-    alias: dcterms_hasPart
+    slot_uri: dct:hasPart
+    alias: dct_hasPart
     owner: prov_Organization
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_isPartOf
+    inverse: dct_isPartOf
     range: owl_Thing
     required: false
     multivalued: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: A related resource in which the described resource is physically
       or logically included.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:isPartOf
-    alias: dcterms_isPartOf
+    slot_uri: dct:isPartOf
+    alias: dct_isPartOf
     owner: prov_Organization
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_hasPart
+    inverse: dct_hasPart
     range: owl_Thing
     required: false
     multivalued: true
@@ -326,13 +325,13 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     description: An entity responsible for making the resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:creator
-    alias: dcterms_creator
+    slot_uri: dct:creator
+    alias: dct_creator
     owner: prov_Organization
     domain_of:
     - foaf_Agent
@@ -378,19 +377,14 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: prov_Organization
     domain_of:
     - owl_Thing

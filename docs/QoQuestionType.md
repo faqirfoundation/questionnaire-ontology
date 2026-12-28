@@ -28,7 +28,7 @@ URI: [QoQuestionType](QoQuestionType.md)
 
 | Name | Description |
 | ---  | --- |
-| [prov_type](prov_type.md) | Type of the question (e |
+| [dct_type](dct_type.md) | Type of the question (e |
 
 
 

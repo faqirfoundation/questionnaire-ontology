@@ -29,8 +29,6 @@ URI: [owl:Thing](http://www.w3.org/2002/07/owl#Thing)
       OwlThing <|-- SarefPropertyValue
         click SarefPropertyValue href "../SarefPropertyValue"
       
-      OwlThing : owl_versionInfo
-        
       OwlThing : prov_hadPrimarySource
         
           
@@ -57,6 +55,8 @@ URI: [owl:Thing](http://www.w3.org/2002/07/owl#Thing)
         
       OwlThing : rdfs_label
         
+      OwlThing : saref_hasVersion
+        
       
 ```
 
@@ -77,7 +77,7 @@ URI: [owl:Thing](http://www.w3.org/2002/07/owl#Thing)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | direct |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | direct |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | direct |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | direct |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | direct |
@@ -91,125 +91,125 @@ URI: [owl:Thing](http://www.w3.org/2002/07/owl#Thing)
 
 | used by | used in | type | used |
 | ---  | --- | --- | --- |
-| [OwlThing](OwlThing.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [OwlThing](OwlThing.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [OwlThing](OwlThing.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [OwlThing](OwlThing.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [OwlThing](OwlThing.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [OwlThing](OwlThing.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [FoafAgent](FoafAgent.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [FoafAgent](FoafAgent.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [FoafAgent](FoafAgent.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [FoafAgent](FoafAgent.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [FoafAgent](FoafAgent.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [FoafAgent](FoafAgent.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafAgent](FoafAgent.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafAgent](FoafAgent.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafAgent](FoafAgent.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafAgent](FoafAgent.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [FoafPerson](FoafPerson.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [FoafPerson](FoafPerson.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [FoafPerson](FoafPerson.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [FoafPerson](FoafPerson.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [FoafPerson](FoafPerson.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [FoafPerson](FoafPerson.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafPerson](FoafPerson.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafPerson](FoafPerson.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafPerson](FoafPerson.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [FoafPerson](FoafPerson.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [ProvOrganization](ProvOrganization.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [ProvOrganization](ProvOrganization.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [ProvOrganization](ProvOrganization.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [ProvOrganization](ProvOrganization.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [ProvOrganization](ProvOrganization.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [ProvOrganization](ProvOrganization.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvOrganization](ProvOrganization.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvOrganization](ProvOrganization.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvOrganization](ProvOrganization.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvOrganization](ProvOrganization.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [SuloProcess](SuloProcess.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [SuloProcess](SuloProcess.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [SuloProcess](SuloProcess.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [SuloProcess](SuloProcess.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [SuloProcess](SuloProcess.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [SuloProcess](SuloProcess.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [SuloProcess](SuloProcess.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [SuloProcess](SuloProcess.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [SuloProcess](SuloProcess.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [SuloProcess](SuloProcess.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [S4ehawActivity](S4ehawActivity.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [S4ehawActivity](S4ehawActivity.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [S4ehawActivity](S4ehawActivity.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [S4ehawActivity](S4ehawActivity.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [S4ehawActivity](S4ehawActivity.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [S4ehawActivity](S4ehawActivity.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [S4ehawActivity](S4ehawActivity.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [S4ehawActivity](S4ehawActivity.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [S4ehawActivity](S4ehawActivity.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [S4ehawActivity](S4ehawActivity.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [FhirProcedure](FhirProcedure.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [FhirProcedure](FhirProcedure.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [FhirProcedure](FhirProcedure.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [FhirProcedure](FhirProcedure.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [FhirProcedure](FhirProcedure.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [FhirProcedure](FhirProcedure.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [FhirProcedure](FhirProcedure.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [FhirProcedure](FhirProcedure.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [FhirProcedure](FhirProcedure.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [FhirProcedure](FhirProcedure.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [ProvEntity](ProvEntity.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [ProvEntity](ProvEntity.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [ProvEntity](ProvEntity.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [ProvEntity](ProvEntity.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [ProvEntity](ProvEntity.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [ProvEntity](ProvEntity.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvEntity](ProvEntity.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvEntity](ProvEntity.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvEntity](ProvEntity.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [ProvEntity](ProvEntity.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [SarefProperty](SarefProperty.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [SarefProperty](SarefProperty.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [SarefProperty](SarefProperty.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [SarefProperty](SarefProperty.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [SarefProperty](SarefProperty.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [SarefProperty](SarefProperty.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefProperty](SarefProperty.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefProperty](SarefProperty.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefProperty](SarefProperty.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefProperty](SarefProperty.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [SarefPropertyValue](SarefPropertyValue.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [SarefPropertyValue](SarefPropertyValue.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefPropertyValue](SarefPropertyValue.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefPropertyValue](SarefPropertyValue.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefPropertyValue](SarefPropertyValue.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [SarefPropertyValue](SarefPropertyValue.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoQuestionnaire](QoQuestionnaire.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoQuestionnaire](QoQuestionnaire.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoQuestionnaire](QoQuestionnaire.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoQuestionnaire](QoQuestionnaire.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaire](QoQuestionnaire.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaire](QoQuestionnaire.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaire](QoQuestionnaire.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaire](QoQuestionnaire.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoOrderedSection](QoOrderedSection.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoOrderedSection](QoOrderedSection.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [QoOrderedSection](QoOrderedSection.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoOrderedSection](QoOrderedSection.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoOrderedSection](QoOrderedSection.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [QoOrderedSection](QoOrderedSection.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedSection](QoOrderedSection.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedSection](QoOrderedSection.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedSection](QoOrderedSection.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedSection](QoOrderedSection.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoSection](QoSection.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoSection](QoSection.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [QoSection](QoSection.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoSection](QoSection.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoSection](QoSection.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [QoSection](QoSection.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoSection](QoSection.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoSection](QoSection.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoSection](QoSection.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoSection](QoSection.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoOrderedQuestion](QoOrderedQuestion.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoOrderedQuestion](QoOrderedQuestion.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [QoOrderedQuestion](QoOrderedQuestion.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoOrderedQuestion](QoOrderedQuestion.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoOrderedQuestion](QoOrderedQuestion.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [QoOrderedQuestion](QoOrderedQuestion.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedQuestion](QoOrderedQuestion.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedQuestion](QoOrderedQuestion.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedQuestion](QoOrderedQuestion.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoOrderedQuestion](QoOrderedQuestion.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoQuestion](QoQuestion.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoQuestion](QoQuestion.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [QoQuestion](QoQuestion.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoQuestion](QoQuestion.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoQuestion](QoQuestion.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [QoQuestion](QoQuestion.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestion](QoQuestion.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestion](QoQuestion.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestion](QoQuestion.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestion](QoQuestion.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
 | [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | domain | [OwlThing](OwlThing.md) |
-| [QoAnswer](QoAnswer.md) | [dcterms_hasPart](dcterms_hasPart.md) | range | [OwlThing](OwlThing.md) |
-| [QoAnswer](QoAnswer.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [OwlThing](OwlThing.md) |
-| [QoAnswer](QoAnswer.md) | [owl_versionInfo](owl_versionInfo.md) | domain | [OwlThing](OwlThing.md) |
+| [QoAnswer](QoAnswer.md) | [dct_hasPart](dct_hasPart.md) | range | [OwlThing](OwlThing.md) |
+| [QoAnswer](QoAnswer.md) | [dct_isPartOf](dct_isPartOf.md) | range | [OwlThing](OwlThing.md) |
+| [QoAnswer](QoAnswer.md) | [saref_hasVersion](saref_hasVersion.md) | domain | [OwlThing](OwlThing.md) |
 | [QoAnswer](QoAnswer.md) | [rdfs_label](rdfs_label.md) | domain | [OwlThing](OwlThing.md) |
 | [QoAnswer](QoAnswer.md) | [rdfs_comment](rdfs_comment.md) | domain | [OwlThing](OwlThing.md) |
 | [QoAnswer](QoAnswer.md) | [prov_hadPrimarySource](prov_hadPrimarySource.md) | domain | [OwlThing](OwlThing.md) |
@@ -264,7 +264,7 @@ description: This defines IOT as the set of OWL individuals.
 from_schema: https://ns.faqir.org/q-o
 imported_from: owl
 slots:
-- owl_versionInfo
+- saref_hasVersion
 - rdfs_label
 - rdfs_comment
 - prov_hadPrimarySource
@@ -283,19 +283,14 @@ description: This defines IOT as the set of OWL individuals.
 from_schema: https://ns.faqir.org/q-o
 imported_from: owl
 attributes:
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: owl_Thing
     domain_of:
     - owl_Thing

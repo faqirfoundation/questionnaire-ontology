@@ -17,3 +17,6 @@ build/
 .idea/
 .vscode/
 *.swp
+
+#swat4hcls-paper
+paper-revision/

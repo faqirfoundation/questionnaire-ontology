@@ -1,7 +1,7 @@
 classDiagram
 direction TB
     class owl_Thing {
-      owl:versionInfo
+      saref:hasVersion
       rdfs:label
       rdfs:comment
       prov:hadPrimarySource
@@ -9,12 +9,12 @@ direction TB
     }
 
     class foaf_Agent {
-      prov:type
-      dcterms:hasPart
-      dcterms:isPartOf 
+      dct:type
+      dct:hasPart
+      dct:isPartOf 
       prov:generatedAtTime
       fhir:status
-      dcterms:creator
+      dct:creator
       saref:hasProperty
       saref:hasPropertyValue
     }
@@ -29,11 +29,11 @@ direction TB
     prov_Organization --|> foaf_Agent : "rdfs_subClassOf"
 
     class sulo_Process {
-      prov:type
-      dcterms:hasPart
-      dcterms:isPartOf 
+      dct:type
+      dct:hasPart
+      dct:isPartOf 
       fhir:status
-      dcterms:creator
+      dct:creator
       saref:hasProperty
       saref:hasPropertyValue
       prov:startedAtTime
@@ -42,11 +42,11 @@ direction TB
     sulo_Process --|> owl_Thing : "rdfs_subClassOf"
 
     class prov_Entity {
-        dcterms:created
-        dcterms:modified
-        prov:type
-        dcterms:hasPart
-        dcterms:isPartOf 
+        dct:created
+        dct:modified
+        dct:type
+        dct:hasPart
+        dct:isPartOf 
         prov:generatedAtTime
         saref:hasProperty
         saref:hasPropertyValue
@@ -54,7 +54,7 @@ direction TB
     prov_Entity --|> owl_Thing : "rdfs_subClassOf"
     prov_Entity --> saref_PropertyValue : "fhir_status"
     prov_Entity --> foaf_Agent : "prov_wasAttributedTo"
-    prov_Entity --> foaf_Agent : "dcterms_creator"
+    prov_Entity --> foaf_Agent : "dct_creator"
 
     class saref_PropertyValue {
         prov:atTime

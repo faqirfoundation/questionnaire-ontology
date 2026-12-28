@@ -20,7 +20,7 @@ The **FAQIR Questionnaire Ontology (QO)** is a FAIR-by-design semantic framework
 
 * **Dual-Level Architecture:** Separates atomic content definitions from contextual questionnaire layout wrappers to enable global question reusability and prevent graph fragmentation.
 * **Blank Node Mitigation:** Assigns global URIs across all core structural components (Questionnaires, Questions, Wrappers, Answers), restricting anonymous blank nodes strictly to inline datatype parameters (e.g., `fhir:Coding`).
-* **Upper-Ontology Grounding:** Direct mapping and subclassing from W3C PROV-O (`prov:Entity`), Dublin Core (`dcterms:`), FOAF (`foaf:Agent`), and ETSI SAREF (`saref:PropertyValue`).
+* **Upper-Ontology Grounding:** Direct mapping and subclassing from W3C PROV-O (`prov:Entity`), Dublin Core (`dct:`), FOAF (`foaf:Agent`), and ETSI SAREF (`saref:PropertyValue`).
 * **Historical Auditability:** Reifies resource state tracking (`qo:QuestionnaireStatus`, `qo:QuestionnaireResponseStatus`) linked to SNOMED CT (`snomed:263490005`) and FHIR status value sets.
 * **LinkML Tooling:** Authorship grounded in LinkML, compiling automatically into W3C OWL (`.owl.ttl`), SHACL (`.shacl.ttl`), JSON-Schema, and Markdown documentation.
 
