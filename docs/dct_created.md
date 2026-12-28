@@ -1,6 +1,6 @@
 
 
-# Slot: dcterms_created 
+# Slot: dct_created 
 
 
 _The date and time when the entity was created._
@@ -9,8 +9,8 @@ _The date and time when the entity was created._
 
 
 
-URI: [dcterms:created](http://purl.org/dc/terms/created)
-Alias: dcterms_created
+URI: [dct:created](http://purl.org/dc/terms/created)
+Alias: dct_created
 
 <!-- no inheritance hierarchy -->
 
@@ -22,15 +22,15 @@ Alias: dcterms_created
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [QoOrderedSection](QoOrderedSection.md) | A contextual wrapper that binds a thematic grouping of inquiry items to a spe... |  no  |
-| [QoOrderedQuestion](QoOrderedQuestion.md) | A contextual wrapper that binds an inquiry item to a specific sequence index ... |  no  |
 | [QoQuestionnaire](QoQuestionnaire.md) | A structured, reusable instrument or template composed of ordered items desig... |  yes  |
-| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  no  |
+| [QoOrderedSection](QoOrderedSection.md) | A contextual wrapper that binds a thematic grouping of inquiry items to a spe... |  no  |
+| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | A completed or partially completed instance containing recorded values collec... |  yes  |
 | [SarefProperty](SarefProperty.md) | Identifiable qualities of features of interest that can be target of devices,... |  no  |
-| [ProvEntity](ProvEntity.md) | An entity is a physical, digital, conceptual, or other kind of thing with som... |  no  |
+| [QoOrderedQuestion](QoOrderedQuestion.md) | A contextual wrapper that binds an inquiry item to a specific sequence index ... |  no  |
 | [QoAnswer](QoAnswer.md) | A recorded value, or selection provided in response to a specific inquiry ite... |  no  |
 | [QoQuestion](QoQuestion.md) | An individual inquiry item within an instrument that specifies an information... |  no  |
-| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | A completed or partially completed instance containing recorded values collec... |  yes  |
+| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  no  |
+| [ProvEntity](ProvEntity.md) | An entity is a physical, digital, conceptual, or other kind of thing with som... |  no  |
 
 
 
@@ -66,8 +66,8 @@ Alias: dcterms_created
 
 | Mapping Type | Mapped Value |
 | ---  | ---  |
-| self | dcterms:created |
-| native | qo:dcterms_created |
+| self | dct:created |
+| native | qo:dct_created |
 
 
 
@@ -76,12 +76,12 @@ Alias: dcterms_created
 
 <details>
 ```yaml
-name: dcterms_created
+name: dct_created
 description: The date and time when the entity was created.
 from_schema: https://ns.faqir.org/q-o
 rank: 1000
-slot_uri: dcterms:created
-alias: dcterms_created
+slot_uri: dct:created
+alias: dct_created
 domain_of:
 - prov_Entity
 range: datetime

@@ -1,19 +1,19 @@
 classDiagram
 direction TB
     class prov_Entity {
-      owl:versionInfo string
+      saref:hasVersion string
       rdfs:label string
       rdfs:comment string
       prov:hadPrimarySource uriorcurie
       prov:wasGeneratedBy uriorcurie
-      dcterms:created datetime
-      dcterms:modified datetime
-      prov:type uriorcurie
-      dcterms:hasPart uriorcurie
-      dcterms:isPartOf uriorcurie
+      dct:created datetime
+      dct:modified datetime
+      dct:type uriorcurie
+      dct:hasPart uriorcurie
+      dct:isPartOf uriorcurie
       prov:generatedAtTime datetime
       prov:wasAttributedTo foaf:Agent
-      dcterms:creator foaf:Agent
+      dct:creator foaf:Agent
     }
     prov_Entity "0..*" --> "0..*" saref_PropertyValue : "fhir_status"
 

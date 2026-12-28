@@ -1,4 +1,4 @@
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix fhir: <http://hl7.org/fhir/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix linkml: <https://w3id.org/linkml/> .
@@ -53,13 +53,13 @@ qo:S4ehawActivity a owl:Class ;
 
 <https://ns.faqir.org/q-o.owl.ttl> a owl:Ontology ;
     rdfs:label "Questionnaire-Ontology" ;
-    dcterms:contributor <https://orcid.org/0000-0001-9913-3898>,
+    dct:contributor <https://orcid.org/0000-0001-9913-3898>,
         <https://orcid.org/0000-0002-9685-5016>,
         <https://orcid.org/0000-0003-0858-6651>,
         <https://orcid.org/0009-0003-8884-7838>,
         <https://orcid.org/0009-0007-4180-1305> ;
-    dcterms:license "Apache Software License 2.0" ;
-    dcterms:title "Questionnaire Ontology" ;
+    dct:license "Apache Software License 2.0" ;
+    dct:title "Questionnaire Ontology" ;
     pav:createdOn "2026-09-30T00:00:00+00:00" ;
     pav:version "2.0.0" ;
     rdfs:seeAlso <https://github.com/faqirfoundation/questionnaire-ontology> ;
@@ -350,7 +350,7 @@ qo:QoQuestionnaire a owl:Class ;
             owl:onProperty qo:temporalValidity ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty qo:hasOrderedSection ],
@@ -359,7 +359,7 @@ qo:QoQuestionnaire a owl:Class ;
             owl:onProperty qo:temporalValidity ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty qo:hasOrderedQuestion ],
@@ -368,13 +368,13 @@ qo:QoQuestionnaire a owl:Class ;
             owl:onProperty fhir:status ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:ProvOrganization ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:QoOrderedSection ;
             owl:onProperty qo:hasOrderedSection ],
@@ -395,19 +395,19 @@ qo:QoQuestionnaire a owl:Class ;
             owl:onProperty fhir:status ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:SuloProcess ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:boolean ;
             owl:onProperty qo:hardValidity ],
@@ -430,7 +430,7 @@ qo:QoQuestionnaireResponse a owl:Class ;
     rdfs:label "qo_QuestionnaireResponse" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty qo:responds ],
@@ -445,22 +445,22 @@ qo:QoQuestionnaireResponse a owl:Class ;
             owl:onProperty qo:responds ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:QoAnswer ;
             owl:onProperty qo:hasAnswer ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:SuloProcess ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:FoafPerson ;
             owl:onProperty prov:wasAttributedTo ],
@@ -469,7 +469,7 @@ qo:QoQuestionnaireResponse a owl:Class ;
             owl:onProperty fhir:status ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
             owl:onProperty qo:hasAnswer ],
@@ -478,7 +478,7 @@ qo:QoQuestionnaireResponse a owl:Class ;
             owl:onProperty qo:responds ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         qo:ProvEntity ;
     skos:definition "A completed or partially completed instance containing recorded values collected from a specific execution of a survey instrument." ;
     skos:exactMatch qo:QuestionnaireResponse ;
@@ -513,7 +513,7 @@ qo:QoSection a owl:Class ;
             owl:onProperty qo:hardValidity ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:ProvOrganization ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
             owl:onProperty fhir:status ],
@@ -552,7 +552,7 @@ qo:QoSection a owl:Class ;
             owl:onProperty qo:hasOrderedQuestion ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         qo:ProvEntity ;
     skos:definition "A logical grouping or thematic partition of items within a structured survey instrument." ;
     skos:exactMatch qo:Section ;
@@ -645,12 +645,11 @@ fhir:valueReference a owl:DatatypeProperty ;
     skos:definition "The Reference type contains at least one of a reference (literal reference), an identifier (logical reference), and a display (text description of target). In addition, it may contain a target type." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
-owl:versionInfo a owl:DatatypeProperty ;
-    rdfs:label "owl_versionInfo" ;
+saref:hasVersion a owl:DatatypeProperty ;
+    rdfs:label "saref_hasVersion" ;
     rdfs:domain qo:OwlThing ;
     rdfs:range xsd:string ;
-    skos:closeMatch saref:hasVersion ;
-    skos:definition "An owl:versionInfo statement generally has as its object a string giving information about this version, for example RCS/CVS keywords. This statement does not contribute to the logical meaning of the ontology other than that given by the RDF(S) model theory." ;
+    skos:definition "Links some entity (e.g., a device) to its version." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
 prov:atTime a owl:DatatypeProperty ;
@@ -811,7 +810,7 @@ qo:question a owl:ObjectProperty ;
     rdfs:label "qo_question" ;
     rdfs:domain qo:QoOrderedQuestion ;
     rdfs:range qo:QoQuestion ;
-    rdfs:subPropertyOf dcterms:hasPart ;
+    rdfs:subPropertyOf dct:hasPart ;
     skos:definition "Identifies the specific inquiry item referenced at a given positional index." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
@@ -833,7 +832,7 @@ qo:section a owl:ObjectProperty ;
     rdfs:label "qo_section" ;
     rdfs:domain qo:QoOrderedSection ;
     rdfs:range qo:QoSection ;
-    rdfs:subPropertyOf dcterms:hasPart ;
+    rdfs:subPropertyOf dct:hasPart ;
     skos:definition "Identifies the specific thematic grouping referenced at a given positional index." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
@@ -918,7 +917,7 @@ qo:QoOrderedSection a owl:Class ;
 qo:hasOrderedQuestion a owl:ObjectProperty ;
     rdfs:label "qo_hasOrderedQuestion" ;
     rdfs:range qo:QoOrderedQuestion ;
-    rdfs:subPropertyOf dcterms:hasPart ;
+    rdfs:subPropertyOf dct:hasPart ;
     skos:definition "Associates a survey container or group with a sequence-indexed wrapper holding an individual inquiry item." ;
     skos:inScheme <https://ns.faqir.org/q-o> ;
     skos:narrowMatch <http://hl7.org/fhir/Questionnaire.item.where(type='question')> .
@@ -926,7 +925,7 @@ qo:hasOrderedQuestion a owl:ObjectProperty ;
 qo:hasOrderedSection a owl:ObjectProperty ;
     rdfs:label "qo_hasOrderedSection" ;
     rdfs:range qo:QoOrderedSection ;
-    rdfs:subPropertyOf dcterms:hasPart ;
+    rdfs:subPropertyOf dct:hasPart ;
     skos:definition "Associates a survey container or group with a sequence-indexed wrapper holding a nested thematic subgroup." ;
     skos:inScheme <https://ns.faqir.org/q-o> ;
     skos:narrowMatch <http://hl7.org/fhir/Questionnaire.item.where(type='group')> .
@@ -949,7 +948,7 @@ qo:QoQuestion a owl:Class ;
             owl:onProperty qo:temporalValidity ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty qo:hardValidity ],
@@ -958,7 +957,7 @@ qo:QoQuestion a owl:Class ;
             owl:onProperty qo:intervalParams ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:QuestionType ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:boolean ;
             owl:onProperty qo:hardValidity ],
@@ -973,7 +972,7 @@ qo:QoQuestion a owl:Class ;
             owl:onProperty qo:intervalParams ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty qo:conditionalValidity ],
@@ -1010,7 +1009,7 @@ qo:QoQuestion a owl:Class ;
             owl:onProperty qo:tag ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:ProvOrganization ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty qo:codingParams ],
@@ -1328,13 +1327,13 @@ qo:FoafAgent a owl:Class ;
             owl:onProperty saref:hasProperty ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:OwlThing ;
-            owl:onProperty dcterms:hasPart ],
+            owl:onProperty dct:hasPart ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:hasPart ],
+            owl:onProperty dct:hasPart ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty saref:hasPropertyValue ],
@@ -1343,13 +1342,13 @@ qo:FoafAgent a owl:Class ;
             owl:onProperty saref:hasPropertyValue ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:dateTime ;
             owl:onProperty prov:generatedAtTime ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:anyURI ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty fhir:status ],
@@ -1361,16 +1360,16 @@ qo:FoafAgent a owl:Class ;
             owl:onProperty fhir:status ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty prov:generatedAtTime ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:FoafAgent ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:OwlThing ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         qo:OwlThing ;
     skos:definition "An agent (eg. person, group, software or physical artifact)." ;
     skos:exactMatch foaf:Agent ;
@@ -1396,14 +1395,14 @@ qo:order a owl:DatatypeProperty ;
     skos:definition "An integer specifying the sequence or display arrangement (1-based index) of an item within a container." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
-dcterms:created a owl:DatatypeProperty ;
-    rdfs:label "dcterms_created" ;
+dct:created a owl:DatatypeProperty ;
+    rdfs:label "dct_created" ;
     rdfs:range xsd:dateTime ;
     skos:definition "The date and time when the entity was created." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
-dcterms:modified a owl:DatatypeProperty ;
-    rdfs:label "dcterms_modified" ;
+dct:modified a owl:DatatypeProperty ;
+    rdfs:label "dct_modified" ;
     rdfs:range xsd:dateTime ;
     skos:definition "The date and time when the entity was last updated." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
@@ -1424,16 +1423,16 @@ qo:SuloProcess a owl:Class ;
             owl:onProperty prov:startedAtTime ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:OwlThing ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty prov:endedAtTime ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:hasPart ],
+            owl:onProperty dct:hasPart ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
             owl:onProperty prov:startedAtTime ],
@@ -1442,25 +1441,25 @@ qo:SuloProcess a owl:Class ;
             owl:onProperty saref:hasProperty ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty saref:hasPropertyValue ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:FoafAgent ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:SarefPropertyValue ;
             owl:onProperty saref:hasPropertyValue ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:anyURI ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:OwlThing ;
-            owl:onProperty dcterms:hasPart ],
+            owl:onProperty dct:hasPart ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty prov:startedAtTime ],
@@ -1476,24 +1475,24 @@ qo:SuloProcess a owl:Class ;
     skos:inScheme <https://ns.faqir.org/q-o> ;
     skos:mappingRelation prov:Activity .
 
-dcterms:hasPart a owl:ObjectProperty ;
-    rdfs:label "dcterms_hasPart" ;
+dct:hasPart a owl:ObjectProperty ;
+    rdfs:label "dct_hasPart" ;
     rdfs:range qo:OwlThing ;
-    owl:inverseOf dcterms:isPartOf ;
+    owl:inverseOf dct:isPartOf ;
     skos:definition "A related resource that is included either physically or logically in the described resource." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
-dcterms:isPartOf a owl:ObjectProperty ;
-    rdfs:label "dcterms_isPartOf" ;
+dct:isPartOf a owl:ObjectProperty ;
+    rdfs:label "dct_isPartOf" ;
     rdfs:range qo:OwlThing ;
-    owl:inverseOf dcterms:hasPart ;
+    owl:inverseOf dct:hasPart ;
     skos:definition "A related resource in which the described resource is physically or logically included." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
-prov:type a owl:DatatypeProperty ;
-    rdfs:label "prov_type" ;
+dct:type a owl:DatatypeProperty ;
+    rdfs:label "dct_type" ;
     rdfs:range xsd:anyURI ;
-    skos:definition "The attribute prov:type provides further typing information for any construct with an optional set of attribute-value pairs." ;
+    skos:definition "The nature or genre of the resource." ;
     skos:exactMatch rdf:type,
         sphn:hasTypeCode ;
     skos:inScheme <https://ns.faqir.org/q-o> ;
@@ -1505,8 +1504,8 @@ fhir:status a owl:DatatypeProperty ;
     skos:definition "A code specifying the state of the observation/procedure/questionnaire... Generally, this will be the in-progress or completed state." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
 
-dcterms:creator a owl:ObjectProperty ;
-    rdfs:label "dcterms_creator" ;
+dct:creator a owl:ObjectProperty ;
+    rdfs:label "dct_creator" ;
     rdfs:range qo:FoafAgent ;
     skos:definition "An entity responsible for making the resource." ;
     skos:inScheme <https://ns.faqir.org/q-o> .
@@ -1515,34 +1514,34 @@ qo:ProvEntity a owl:Class ;
     rdfs:label "prov_Entity" ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom xsd:dateTime ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:allValuesFrom owl:Thing ;
             owl:onProperty fhir:status ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:anyURI ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty saref:hasPropertyValue ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:dateTime ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:OwlThing ;
-            owl:onProperty dcterms:hasPart ],
+            owl:onProperty dct:hasPart ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:hasPart ],
+            owl:onProperty dct:hasPart ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:dateTime ;
             owl:onProperty prov:generatedAtTime ],
@@ -1554,7 +1553,7 @@ qo:ProvEntity a owl:Class ;
             owl:onProperty saref:hasPropertyValue ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:created ],
+            owl:onProperty dct:created ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty prov:wasAttributedTo ],
@@ -1566,25 +1565,25 @@ qo:ProvEntity a owl:Class ;
             owl:onProperty fhir:status ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:FoafAgent ;
-            owl:onProperty dcterms:creator ],
+            owl:onProperty dct:creator ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:SarefProperty ;
             owl:onProperty saref:hasProperty ],
         [ a owl:Restriction ;
             owl:allValuesFrom qo:OwlThing ;
-            owl:onProperty dcterms:isPartOf ],
+            owl:onProperty dct:isPartOf ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty dcterms:modified ],
+            owl:onProperty dct:modified ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
             owl:onProperty saref:hasProperty ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty prov:type ],
+            owl:onProperty dct:type ],
         qo:OwlThing ;
     skos:definition "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary." ;
     skos:exactMatch prov:Entity ;
@@ -1636,7 +1635,7 @@ qo:OwlThing a owl:Class ;
             owl:onProperty prov:wasGeneratedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty owl:versionInfo ],
+            owl:onProperty saref:hasVersion ],
         [ a owl:Restriction ;
             owl:minCardinality 1 ;
             owl:onProperty rdfs:label ],
@@ -1648,10 +1647,10 @@ qo:OwlThing a owl:Class ;
             owl:onProperty rdfs:comment ],
         [ a owl:Restriction ;
             owl:maxCardinality 1 ;
-            owl:onProperty owl:versionInfo ],
+            owl:onProperty saref:hasVersion ],
         [ a owl:Restriction ;
             owl:minCardinality 0 ;
-            owl:onProperty owl:versionInfo ] ;
+            owl:onProperty saref:hasVersion ] ;
     skos:definition "This defines IOT as the set of OWL individuals." ;
     skos:exactMatch owl:Thing ;
     skos:inScheme <https://ns.faqir.org/q-o> .
@@ -1660,14 +1659,14 @@ qo:OwlThing a owl:Class ;
             owl:onProperty qo:numericalParams ;
             owl:someValuesFrom owl:Thing ] ;
     owl:intersectionOf ( [ a owl:Restriction ;
-                owl:onProperty prov:type ;
+                owl:onProperty dct:type ;
                 owl:someValuesFrom "decimal" ] qo:QoQuestion ) .
 
 [] rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty qo:codingParams ;
             owl:someValuesFrom owl:Thing ] ;
     owl:intersectionOf ( [ a owl:Restriction ;
-                owl:onProperty prov:type ;
+                owl:onProperty dct:type ;
                 owl:someValuesFrom [ a rdfs:Datatype ;
                         owl:oneOf ( "choice" "openChoice" ) ] ] qo:QoQuestion ) .
 
@@ -1677,6 +1676,6 @@ qo:OwlThing a owl:Class ;
                         owl:onProperty qo:numericalParams ;
                         owl:someValuesFrom owl:Thing ] ) ] ;
     owl:intersectionOf ( [ a owl:Restriction ;
-                owl:onProperty prov:type ;
+                owl:onProperty dct:type ;
                 owl:someValuesFrom "numberInterval" ] qo:QoQuestion ) .
 

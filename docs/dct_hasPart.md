@@ -1,6 +1,6 @@
 
 
-# Slot: dcterms_hasPart 
+# Slot: dct_hasPart 
 
 
 _A related resource that is included either physically or logically in the described resource._
@@ -9,13 +9,13 @@ _A related resource that is included either physically or logically in the descr
 
 
 
-URI: [dcterms:hasPart](http://purl.org/dc/terms/hasPart)
-Alias: dcterms_hasPart
+URI: [dct:hasPart](http://purl.org/dc/terms/hasPart)
+Alias: dct_hasPart
 
 
 ## Inheritance
 
-* **dcterms_hasPart**
+* **dct_hasPart**
     * [qo_question](qo_question.md)
     * [qo_hasOrderedQuestion](qo_hasOrderedQuestion.md)
     * [qo_hasOrderedSection](qo_hasOrderedSection.md)
@@ -30,21 +30,21 @@ Alias: dcterms_hasPart
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [SuloProcess](SuloProcess.md) | a process is a entity that unfolds in time, has temporal parts, and has objec... |  no  |
-| [QoOrderedSection](QoOrderedSection.md) | A contextual wrapper that binds a thematic grouping of inquiry items to a spe... |  no  |
-| [FoafPerson](FoafPerson.md) | A person |  no  |
-| [FoafAgent](FoafAgent.md) | An agent (eg |  no  |
-| [S4ehawActivity](S4ehawActivity.md) | The activity of a patient/user, i |  no  |
-| [QoOrderedQuestion](QoOrderedQuestion.md) | A contextual wrapper that binds an inquiry item to a specific sequence index ... |  no  |
 | [QoQuestionnaire](QoQuestionnaire.md) | A structured, reusable instrument or template composed of ordered items desig... |  no  |
-| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  no  |
-| [SarefProperty](SarefProperty.md) | Identifiable qualities of features of interest that can be target of devices,... |  no  |
-| [ProvEntity](ProvEntity.md) | An entity is a physical, digital, conceptual, or other kind of thing with som... |  no  |
-| [FhirProcedure](FhirProcedure.md) | An action that is being or was performed on an individual or entity |  no  |
-| [QoAnswer](QoAnswer.md) | A recorded value, or selection provided in response to a specific inquiry ite... |  no  |
-| [QoQuestion](QoQuestion.md) | An individual inquiry item within an instrument that specifies an information... |  no  |
-| [ProvOrganization](ProvOrganization.md) | An organization is a social or legal institution such as a company, society, ... |  no  |
+| [QoOrderedSection](QoOrderedSection.md) | A contextual wrapper that binds a thematic grouping of inquiry items to a spe... |  no  |
+| [S4ehawActivity](S4ehawActivity.md) | The activity of a patient/user, i |  no  |
+| [SuloProcess](SuloProcess.md) | a process is a entity that unfolds in time, has temporal parts, and has objec... |  no  |
 | [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | A completed or partially completed instance containing recorded values collec... |  no  |
+| [ProvOrganization](ProvOrganization.md) | An organization is a social or legal institution such as a company, society, ... |  no  |
+| [SarefProperty](SarefProperty.md) | Identifiable qualities of features of interest that can be target of devices,... |  no  |
+| [FoafPerson](FoafPerson.md) | A person |  no  |
+| [QoOrderedQuestion](QoOrderedQuestion.md) | A contextual wrapper that binds an inquiry item to a specific sequence index ... |  no  |
+| [QoQuestion](QoQuestion.md) | An individual inquiry item within an instrument that specifies an information... |  no  |
+| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  no  |
+| [QoAnswer](QoAnswer.md) | A recorded value, or selection provided in response to a specific inquiry ite... |  no  |
+| [FhirProcedure](FhirProcedure.md) | An action that is being or was performed on an individual or entity |  no  |
+| [FoafAgent](FoafAgent.md) | An agent (eg |  no  |
+| [ProvEntity](ProvEntity.md) | An entity is a physical, digital, conceptual, or other kind of thing with som... |  no  |
 
 
 
@@ -82,8 +82,8 @@ Alias: dcterms_hasPart
 
 | Mapping Type | Mapped Value |
 | ---  | ---  |
-| self | dcterms:hasPart |
-| native | qo:dcterms_hasPart |
+| self | dct:hasPart |
+| native | qo:dct_hasPart |
 
 
 
@@ -92,18 +92,18 @@ Alias: dcterms_hasPart
 
 <details>
 ```yaml
-name: dcterms_hasPart
+name: dct_hasPart
 description: A related resource that is included either physically or logically in
   the described resource.
 from_schema: https://ns.faqir.org/q-o
 rank: 1000
-slot_uri: dcterms:hasPart
-alias: dcterms_hasPart
+slot_uri: dct:hasPart
+alias: dct_hasPart
 domain_of:
 - foaf_Agent
 - sulo_Process
 - prov_Entity
-inverse: dcterms_isPartOf
+inverse: dct_isPartOf
 range: owl_Thing
 required: false
 multivalued: true

@@ -30,38 +30,40 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
         click FhirProcedure href "../FhirProcedure"
       
       
-      SuloProcess : dcterms_creator
+      SuloProcess : dct_creator
         
           
     
         
         
-        SuloProcess --> "*" FoafAgent : dcterms_creator
+        SuloProcess --> "*" FoafAgent : dct_creator
         click FoafAgent href "../FoafAgent"
     
 
         
-      SuloProcess : dcterms_hasPart
+      SuloProcess : dct_hasPart
         
           
     
         
         
-        SuloProcess --> "*" OwlThing : dcterms_hasPart
+        SuloProcess --> "*" OwlThing : dct_hasPart
         click OwlThing href "../OwlThing"
     
 
         
-      SuloProcess : dcterms_isPartOf
+      SuloProcess : dct_isPartOf
         
           
     
         
         
-        SuloProcess --> "*" OwlThing : dcterms_isPartOf
+        SuloProcess --> "*" OwlThing : dct_isPartOf
         click OwlThing href "../OwlThing"
     
 
+        
+      SuloProcess : dct_type
         
       SuloProcess : fhir_status
         
@@ -73,8 +75,6 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
         click SarefPropertyValue href "../SarefPropertyValue"
     
 
-        
-      SuloProcess : owl_versionInfo
         
       SuloProcess : prov_endedAtTime
         
@@ -90,8 +90,6 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
 
         
       SuloProcess : prov_startedAtTime
-        
-      SuloProcess : prov_type
         
       SuloProcess : prov_wasGeneratedBy
         
@@ -130,6 +128,8 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
     
 
         
+      SuloProcess : saref_hasVersion
+        
       
 ```
 
@@ -149,16 +149,16 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
 
 | Name | Cardinality and Range | Description | Inheritance |
 | ---  | --- | --- | --- |
-| [prov_type](prov_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The attribute prov:type provides further typing information for any construct... | direct |
-| [dcterms_hasPart](dcterms_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | direct |
-| [dcterms_isPartOf](dcterms_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | direct |
+| [dct_type](dct_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The nature or genre of the resource | direct |
+| [dct_hasPart](dct_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | direct |
+| [dct_isPartOf](dct_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | direct |
 | [fhir_status](fhir_status.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | A code specifying the state of the observation/procedure/questionnaire | direct |
-| [dcterms_creator](dcterms_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | direct |
+| [dct_creator](dct_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | direct |
 | [saref_hasProperty](saref_hasProperty.md) | * <br/> [SarefProperty](SarefProperty.md) | Links a feature kind or a feature of interest to one of its properties | direct |
 | [saref_hasPropertyValue](saref_hasPropertyValue.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | Links a feature kind, a feature of interest, or a property of interest, to a ... | direct |
 | [prov_startedAtTime](prov_startedAtTime.md) | 0..1 <br/> [Datetime](Datetime.md) | The time at which an activity started | direct |
 | [prov_endedAtTime](prov_endedAtTime.md) | 0..1 <br/> [Datetime](Datetime.md) | The time at which an activity ended | direct |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | [OwlThing](OwlThing.md) |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | [OwlThing](OwlThing.md) |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | [OwlThing](OwlThing.md) |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | [OwlThing](OwlThing.md) |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | [OwlThing](OwlThing.md) |
@@ -191,7 +191,7 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
 | [SarefPropertyValue](SarefPropertyValue.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
 | [TimeInterval](TimeInterval.md) | [prov_startedAtTime](prov_startedAtTime.md) | domain | [SuloProcess](SuloProcess.md) |
 | [TimeInterval](TimeInterval.md) | [prov_endedAtTime](prov_endedAtTime.md) | domain | [SuloProcess](SuloProcess.md) |
-| [QoQuestionnaire](QoQuestionnaire.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [SuloProcess](SuloProcess.md) |
+| [QoQuestionnaire](QoQuestionnaire.md) | [dct_isPartOf](dct_isPartOf.md) | range | [SuloProcess](SuloProcess.md) |
 | [QoQuestionnaire](QoQuestionnaire.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
 | [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [prov_atTime](prov_atTime.md) | domain | [SuloProcess](SuloProcess.md) |
 | [QoQuestionnaireStatus](QoQuestionnaireStatus.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
@@ -199,7 +199,7 @@ URI: [sulo:Process](https://aidava-dev.github.io/sulo/ontospy/index.htmlProcess)
 | [QoSection](QoSection.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
 | [QoOrderedQuestion](QoOrderedQuestion.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
 | [QoQuestion](QoQuestion.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
-| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [dcterms_isPartOf](dcterms_isPartOf.md) | range | [SuloProcess](SuloProcess.md) |
+| [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [dct_isPartOf](dct_isPartOf.md) | range | [SuloProcess](SuloProcess.md) |
 | [QoQuestionnaireResponse](QoQuestionnaireResponse.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
 | [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [prov_atTime](prov_atTime.md) | domain | [SuloProcess](SuloProcess.md) |
 | [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | range | [SuloProcess](SuloProcess.md) |
@@ -256,11 +256,11 @@ mappings:
 - prov:Activity
 is_a: owl_Thing
 slots:
-- prov_type
-- dcterms_hasPart
-- dcterms_isPartOf
+- dct_type
+- dct_hasPart
+- dct_isPartOf
 - fhir_status
-- dcterms_creator
+- dct_creator
 - saref_hasProperty
 - saref_hasPropertyValue
 - prov_startedAtTime
@@ -282,10 +282,9 @@ mappings:
 - prov:Activity
 is_a: owl_Thing
 attributes:
-  prov_type:
-    name: prov_type
-    description: The attribute prov:type provides further typing information for any
-      construct with an optional set of attribute-value pairs.
+  dct_type:
+    name: dct_type
+    description: The nature or genre of the resource.
     from_schema: https://ns.faqir.org/q-o
     exact_mappings:
     - rdf:type
@@ -293,8 +292,8 @@ attributes:
     narrow_mappings:
     - schema:procedureType
     rank: 1000
-    slot_uri: prov:type
-    alias: prov_type
+    slot_uri: dct:type
+    alias: dct_type
     owner: sulo_Process
     domain_of:
     - foaf_Agent
@@ -303,37 +302,37 @@ attributes:
     range: uriorcurie
     required: false
     multivalued: true
-  dcterms_hasPart:
-    name: dcterms_hasPart
+  dct_hasPart:
+    name: dct_hasPart
     description: A related resource that is included either physically or logically
       in the described resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:hasPart
-    alias: dcterms_hasPart
+    slot_uri: dct:hasPart
+    alias: dct_hasPart
     owner: sulo_Process
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_isPartOf
+    inverse: dct_isPartOf
     range: owl_Thing
     required: false
     multivalued: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: A related resource in which the described resource is physically
       or logically included.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:isPartOf
-    alias: dcterms_isPartOf
+    slot_uri: dct:isPartOf
+    alias: dct_isPartOf
     owner: sulo_Process
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_hasPart
+    inverse: dct_hasPart
     range: owl_Thing
     required: false
     multivalued: true
@@ -357,13 +356,13 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     description: An entity responsible for making the resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:creator
-    alias: dcterms_creator
+    slot_uri: dct:creator
+    alias: dct_creator
     owner: sulo_Process
     domain_of:
     - foaf_Agent
@@ -439,19 +438,14 @@ attributes:
     range: datetime
     required: false
     multivalued: false
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: sulo_Process
     domain_of:
     - owl_Thing

@@ -23,42 +23,44 @@ URI: [qo:QuestionnaireResponse](https://ns.faqir.org/q-o#QuestionnaireResponse)
       ProvEntity <|-- QoQuestionnaireResponse
         click ProvEntity href "../ProvEntity"
       
-      QoQuestionnaireResponse : dcterms_created
+      QoQuestionnaireResponse : dct_created
         
-      QoQuestionnaireResponse : dcterms_creator
+      QoQuestionnaireResponse : dct_creator
         
           
     
         
         
-        QoQuestionnaireResponse --> "*" FoafAgent : dcterms_creator
+        QoQuestionnaireResponse --> "*" FoafAgent : dct_creator
         click FoafAgent href "../FoafAgent"
     
 
         
-      QoQuestionnaireResponse : dcterms_hasPart
+      QoQuestionnaireResponse : dct_hasPart
         
           
     
         
         
-        QoQuestionnaireResponse --> "*" OwlThing : dcterms_hasPart
+        QoQuestionnaireResponse --> "*" OwlThing : dct_hasPart
         click OwlThing href "../OwlThing"
     
 
         
-      QoQuestionnaireResponse : dcterms_isPartOf
+      QoQuestionnaireResponse : dct_isPartOf
         
           
     
         
         
-        QoQuestionnaireResponse --> "*" SuloProcess : dcterms_isPartOf
+        QoQuestionnaireResponse --> "*" SuloProcess : dct_isPartOf
         click SuloProcess href "../SuloProcess"
     
 
         
-      QoQuestionnaireResponse : dcterms_modified
+      QoQuestionnaireResponse : dct_modified
+        
+      QoQuestionnaireResponse : dct_type
         
       QoQuestionnaireResponse : fhir_status
         
@@ -70,8 +72,6 @@ URI: [qo:QuestionnaireResponse](https://ns.faqir.org/q-o#QuestionnaireResponse)
         click QoQuestionnaireResponseStatus href "../QoQuestionnaireResponseStatus"
     
 
-        
-      QoQuestionnaireResponse : owl_versionInfo
         
       QoQuestionnaireResponse : prov_generatedAtTime
         
@@ -85,8 +85,6 @@ URI: [qo:QuestionnaireResponse](https://ns.faqir.org/q-o#QuestionnaireResponse)
         click ProvEntity href "../ProvEntity"
     
 
-        
-      QoQuestionnaireResponse : prov_type
         
       QoQuestionnaireResponse : prov_wasAttributedTo
         
@@ -158,6 +156,8 @@ URI: [qo:QuestionnaireResponse](https://ns.faqir.org/q-o#QuestionnaireResponse)
     
 
         
+      QoQuestionnaireResponse : saref_hasVersion
+        
       
 ```
 
@@ -179,17 +179,17 @@ URI: [qo:QuestionnaireResponse](https://ns.faqir.org/q-o#QuestionnaireResponse)
 | [qo_responds](qo_responds.md) | 1 <br/> [QoQuestionnaire](QoQuestionnaire.md) | Links a record instance back to the underlying survey template it answers | direct |
 | [qo_hasAnswer](qo_hasAnswer.md) | 1..* <br/> [QoAnswer](QoAnswer.md) | Associates a recorded instance with its constituent individual response value... | direct |
 | [prov_wasAttributedTo](prov_wasAttributedTo.md) | 1 <br/> [FoafPerson](FoafPerson.md) | Attribution is the ascribing of an entity to an agent | [ProvEntity](ProvEntity.md) |
-| [dcterms_created](dcterms_created.md) | 1 <br/> [Datetime](Datetime.md) | The date and time when the questionnaire response was created (when the quest... | [ProvEntity](ProvEntity.md) |
-| [dcterms_modified](dcterms_modified.md) | 1 <br/> [Datetime](Datetime.md) | The date and time when the questionnaire response was last updated | [ProvEntity](ProvEntity.md) |
-| [prov_type](prov_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The attribute prov:type provides further typing information for any construct... | [ProvEntity](ProvEntity.md) |
-| [dcterms_hasPart](dcterms_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [ProvEntity](ProvEntity.md) |
-| [dcterms_isPartOf](dcterms_isPartOf.md) | * <br/> [SuloProcess](SuloProcess.md) | Process this questionnaire response instance is part of | [ProvEntity](ProvEntity.md) |
+| [dct_created](dct_created.md) | 1 <br/> [Datetime](Datetime.md) | The date and time when the questionnaire response was created (when the quest... | [ProvEntity](ProvEntity.md) |
+| [dct_modified](dct_modified.md) | 1 <br/> [Datetime](Datetime.md) | The date and time when the questionnaire response was last updated | [ProvEntity](ProvEntity.md) |
+| [dct_type](dct_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The nature or genre of the resource | [ProvEntity](ProvEntity.md) |
+| [dct_hasPart](dct_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [ProvEntity](ProvEntity.md) |
+| [dct_isPartOf](dct_isPartOf.md) | * <br/> [SuloProcess](SuloProcess.md) | Process this questionnaire response instance is part of | [ProvEntity](ProvEntity.md) |
 | [prov_generatedAtTime](prov_generatedAtTime.md) | * <br/> [Datetime](Datetime.md) | The time at which an entity was completely created and is available for use | [ProvEntity](ProvEntity.md) |
 | [fhir_status](fhir_status.md) | 1 <br/> [QoQuestionnaireResponseStatus](QoQuestionnaireResponseStatus.md) | A code specifying the state of the observation/procedure/questionnaire | [ProvEntity](ProvEntity.md) |
-| [dcterms_creator](dcterms_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | [ProvEntity](ProvEntity.md) |
+| [dct_creator](dct_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | [ProvEntity](ProvEntity.md) |
 | [saref_hasProperty](saref_hasProperty.md) | * <br/> [SarefProperty](SarefProperty.md) | Links a feature kind or a feature of interest to one of its properties | [ProvEntity](ProvEntity.md) |
 | [saref_hasPropertyValue](saref_hasPropertyValue.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | Links a feature kind, a feature of interest, or a property of interest, to a ... | [ProvEntity](ProvEntity.md) |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | [OwlThing](OwlThing.md) |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | [OwlThing](OwlThing.md) |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | [OwlThing](OwlThing.md) |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | [OwlThing](OwlThing.md) |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | [OwlThing](OwlThing.md) |
@@ -257,21 +257,21 @@ slots:
 - qo_responds
 - qo_hasAnswer
 slot_usage:
-  dcterms_created:
-    name: dcterms_created
+  dct_created:
+    name: dct_created
     description: The date and time when the questionnaire response was created (when
       the questionnaire starts to be answered, not when it's finished).
     mappings:
     - fhir:QuestionnaireResponse.authored
     required: true
-  dcterms_modified:
-    name: dcterms_modified
+  dct_modified:
+    name: dct_modified
     description: The date and time when the questionnaire response was last updated.
     mappings:
     - prov:endedAtTime
     required: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: Process this questionnaire response instance is part of.
     range: sulo_Process
     required: false
@@ -301,21 +301,21 @@ description: A completed or partially completed instance containing recorded val
 from_schema: https://ns.faqir.org/q-o
 is_a: prov_Entity
 slot_usage:
-  dcterms_created:
-    name: dcterms_created
+  dct_created:
+    name: dct_created
     description: The date and time when the questionnaire response was created (when
       the questionnaire starts to be answered, not when it's finished).
     mappings:
     - fhir:QuestionnaireResponse.authored
     required: true
-  dcterms_modified:
-    name: dcterms_modified
+  dct_modified:
+    name: dct_modified
     description: The date and time when the questionnaire response was last updated.
     mappings:
     - prov:endedAtTime
     required: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: Process this questionnaire response instance is part of.
     range: sulo_Process
     required: false
@@ -379,39 +379,38 @@ attributes:
     range: foaf_Person
     required: true
     multivalued: false
-  dcterms_created:
-    name: dcterms_created
+  dct_created:
+    name: dct_created
     description: The date and time when the questionnaire response was created (when
       the questionnaire starts to be answered, not when it's finished).
     from_schema: https://ns.faqir.org/q-o
     mappings:
     - fhir:QuestionnaireResponse.authored
     rank: 1000
-    slot_uri: dcterms:created
-    alias: dcterms_created
+    slot_uri: dct:created
+    alias: dct_created
     owner: qo_QuestionnaireResponse
     domain_of:
     - prov_Entity
     range: datetime
     required: true
-  dcterms_modified:
-    name: dcterms_modified
+  dct_modified:
+    name: dct_modified
     description: The date and time when the questionnaire response was last updated.
     from_schema: https://ns.faqir.org/q-o
     mappings:
     - prov:endedAtTime
     rank: 1000
-    slot_uri: dcterms:modified
-    alias: dcterms_modified
+    slot_uri: dct:modified
+    alias: dct_modified
     owner: qo_QuestionnaireResponse
     domain_of:
     - prov_Entity
     range: datetime
     required: true
-  prov_type:
-    name: prov_type
-    description: The attribute prov:type provides further typing information for any
-      construct with an optional set of attribute-value pairs.
+  dct_type:
+    name: dct_type
+    description: The nature or genre of the resource.
     from_schema: https://ns.faqir.org/q-o
     exact_mappings:
     - rdf:type
@@ -419,8 +418,8 @@ attributes:
     narrow_mappings:
     - schema:procedureType
     rank: 1000
-    slot_uri: prov:type
-    alias: prov_type
+    slot_uri: dct:type
+    alias: dct_type
     owner: qo_QuestionnaireResponse
     domain_of:
     - foaf_Agent
@@ -429,36 +428,36 @@ attributes:
     range: uriorcurie
     required: false
     multivalued: true
-  dcterms_hasPart:
-    name: dcterms_hasPart
+  dct_hasPart:
+    name: dct_hasPart
     description: A related resource that is included either physically or logically
       in the described resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:hasPart
-    alias: dcterms_hasPart
+    slot_uri: dct:hasPart
+    alias: dct_hasPart
     owner: qo_QuestionnaireResponse
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_isPartOf
+    inverse: dct_isPartOf
     range: owl_Thing
     required: false
     multivalued: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: Process this questionnaire response instance is part of.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:isPartOf
-    alias: dcterms_isPartOf
+    slot_uri: dct:isPartOf
+    alias: dct_isPartOf
     owner: qo_QuestionnaireResponse
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_hasPart
+    inverse: dct_hasPart
     range: sulo_Process
     required: false
     multivalued: true
@@ -497,13 +496,13 @@ attributes:
     multivalued: false
     inlined: true
     inlined_as_list: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     description: An entity responsible for making the resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:creator
-    alias: dcterms_creator
+    slot_uri: dct:creator
+    alias: dct_creator
     owner: qo_QuestionnaireResponse
     domain_of:
     - foaf_Agent
@@ -549,19 +548,14 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: qo_QuestionnaireResponse
     domain_of:
     - owl_Thing

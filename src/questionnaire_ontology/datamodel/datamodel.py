@@ -62,7 +62,7 @@ metamodel_version = "1.7.0"
 version = "2.0.0"
 
 # Namespaces
-DCTERMS = CurieNamespace('dcterms', 'http://purl.org/dc/terms/')
+DCT = CurieNamespace('dct', 'http://purl.org/dc/terms/')
 FHIR = CurieNamespace('fhir', 'http://hl7.org/fhir/')
 FOAF = CurieNamespace('foaf', 'http://xmlns.com/foaf/0.1/')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
@@ -260,7 +260,7 @@ class OwlThing(YAMLRoot):
 
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
-    owl_versionInfo: Optional[str] = None
+    saref_hasVersion: Optional[str] = None
     prov_hadPrimarySource: Optional[Union[Union[dict, "ProvEntity"], list[Union[dict, "ProvEntity"]]]] = empty_list()
     prov_wasGeneratedBy: Optional[Union[Union[dict, "SuloProcess"], list[Union[dict, "SuloProcess"]]]] = empty_list()
 
@@ -277,8 +277,8 @@ class OwlThing(YAMLRoot):
             self.rdfs_comment = [self.rdfs_comment] if self.rdfs_comment is not None else []
         self.rdfs_comment = [v if isinstance(v, str) else str(v) for v in self.rdfs_comment]
 
-        if self.owl_versionInfo is not None and not isinstance(self.owl_versionInfo, str):
-            self.owl_versionInfo = str(self.owl_versionInfo)
+        if self.saref_hasVersion is not None and not isinstance(self.saref_hasVersion, str):
+            self.saref_hasVersion = str(self.saref_hasVersion)
 
         if not isinstance(self.prov_hadPrimarySource, list):
             self.prov_hadPrimarySource = [self.prov_hadPrimarySource] if self.prov_hadPrimarySource is not None else []
@@ -319,27 +319,27 @@ class FoafAgent(OwlThing):
 
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
-    prov_type: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
-    dcterms_hasPart: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
-    dcterms_isPartOf: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
+    dct_type: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
+    dct_hasPart: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
+    dct_isPartOf: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
     prov_generatedAtTime: Optional[Union[Union[str, XSDDateTime], list[Union[str, XSDDateTime]]]] = empty_list()
     fhir_status: Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]] = empty_list()
-    dcterms_creator: Optional[Union[Union[dict, "FoafAgent"], list[Union[dict, "FoafAgent"]]]] = empty_list()
+    dct_creator: Optional[Union[Union[dict, "FoafAgent"], list[Union[dict, "FoafAgent"]]]] = empty_list()
     saref_hasProperty: Optional[Union[Union[dict, "SarefProperty"], list[Union[dict, "SarefProperty"]]]] = empty_list()
     saref_hasPropertyValue: Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.prov_type, list):
-            self.prov_type = [self.prov_type] if self.prov_type is not None else []
-        self.prov_type = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.prov_type]
+        if not isinstance(self.dct_type, list):
+            self.dct_type = [self.dct_type] if self.dct_type is not None else []
+        self.dct_type = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.dct_type]
 
-        if not isinstance(self.dcterms_hasPart, list):
-            self.dcterms_hasPart = [self.dcterms_hasPart] if self.dcterms_hasPart is not None else []
-        self.dcterms_hasPart = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dcterms_hasPart]
+        if not isinstance(self.dct_hasPart, list):
+            self.dct_hasPart = [self.dct_hasPart] if self.dct_hasPart is not None else []
+        self.dct_hasPart = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dct_hasPart]
 
-        if not isinstance(self.dcterms_isPartOf, list):
-            self.dcterms_isPartOf = [self.dcterms_isPartOf] if self.dcterms_isPartOf is not None else []
-        self.dcterms_isPartOf = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dcterms_isPartOf]
+        if not isinstance(self.dct_isPartOf, list):
+            self.dct_isPartOf = [self.dct_isPartOf] if self.dct_isPartOf is not None else []
+        self.dct_isPartOf = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dct_isPartOf]
 
         if not isinstance(self.prov_generatedAtTime, list):
             self.prov_generatedAtTime = [self.prov_generatedAtTime] if self.prov_generatedAtTime is not None else []
@@ -349,9 +349,9 @@ class FoafAgent(OwlThing):
             self.fhir_status = [self.fhir_status] if self.fhir_status is not None else []
         self.fhir_status = [v if isinstance(v, SarefPropertyValue) else SarefPropertyValue(**as_dict(v)) for v in self.fhir_status]
 
-        if not isinstance(self.dcterms_creator, list):
-            self.dcterms_creator = [self.dcterms_creator] if self.dcterms_creator is not None else []
-        self.dcterms_creator = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.dcterms_creator]
+        if not isinstance(self.dct_creator, list):
+            self.dct_creator = [self.dct_creator] if self.dct_creator is not None else []
+        self.dct_creator = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.dct_creator]
 
         if not isinstance(self.saref_hasProperty, list):
             self.saref_hasProperty = [self.saref_hasProperty] if self.saref_hasProperty is not None else []
@@ -408,27 +408,27 @@ class SuloProcess(OwlThing):
 
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
-    prov_type: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
-    dcterms_hasPart: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
-    dcterms_isPartOf: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
+    dct_type: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
+    dct_hasPart: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
+    dct_isPartOf: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
     prov_generatedAtTime: Optional[Union[Union[str, XSDDateTime], list[Union[str, XSDDateTime]]]] = empty_list()
     fhir_status: Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]] = empty_list()
-    dcterms_creator: Optional[Union[Union[dict, FoafAgent], list[Union[dict, FoafAgent]]]] = empty_list()
+    dct_creator: Optional[Union[Union[dict, FoafAgent], list[Union[dict, FoafAgent]]]] = empty_list()
     saref_hasProperty: Optional[Union[Union[dict, "SarefProperty"], list[Union[dict, "SarefProperty"]]]] = empty_list()
     saref_hasPropertyValue: Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.prov_type, list):
-            self.prov_type = [self.prov_type] if self.prov_type is not None else []
-        self.prov_type = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.prov_type]
+        if not isinstance(self.dct_type, list):
+            self.dct_type = [self.dct_type] if self.dct_type is not None else []
+        self.dct_type = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.dct_type]
 
-        if not isinstance(self.dcterms_hasPart, list):
-            self.dcterms_hasPart = [self.dcterms_hasPart] if self.dcterms_hasPart is not None else []
-        self.dcterms_hasPart = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dcterms_hasPart]
+        if not isinstance(self.dct_hasPart, list):
+            self.dct_hasPart = [self.dct_hasPart] if self.dct_hasPart is not None else []
+        self.dct_hasPart = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dct_hasPart]
 
-        if not isinstance(self.dcterms_isPartOf, list):
-            self.dcterms_isPartOf = [self.dcterms_isPartOf] if self.dcterms_isPartOf is not None else []
-        self.dcterms_isPartOf = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dcterms_isPartOf]
+        if not isinstance(self.dct_isPartOf, list):
+            self.dct_isPartOf = [self.dct_isPartOf] if self.dct_isPartOf is not None else []
+        self.dct_isPartOf = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dct_isPartOf]
 
         if not isinstance(self.prov_generatedAtTime, list):
             self.prov_generatedAtTime = [self.prov_generatedAtTime] if self.prov_generatedAtTime is not None else []
@@ -438,9 +438,9 @@ class SuloProcess(OwlThing):
             self.fhir_status = [self.fhir_status] if self.fhir_status is not None else []
         self.fhir_status = [v if isinstance(v, SarefPropertyValue) else SarefPropertyValue(**as_dict(v)) for v in self.fhir_status]
 
-        if not isinstance(self.dcterms_creator, list):
-            self.dcterms_creator = [self.dcterms_creator] if self.dcterms_creator is not None else []
-        self.dcterms_creator = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.dcterms_creator]
+        if not isinstance(self.dct_creator, list):
+            self.dct_creator = [self.dct_creator] if self.dct_creator is not None else []
+        self.dct_creator = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.dct_creator]
 
         if not isinstance(self.saref_hasProperty, list):
             self.saref_hasProperty = [self.saref_hasProperty] if self.saref_hasProperty is not None else []
@@ -499,14 +499,14 @@ class ProvEntity(OwlThing):
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
     prov_wasAttributedTo: Optional[Union[Union[dict, FoafAgent], list[Union[dict, FoafAgent]]]] = empty_list()
-    dcterms_created: Optional[Union[str, XSDDateTime]] = None
-    dcterms_modified: Optional[Union[str, XSDDateTime]] = None
-    prov_type: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
-    dcterms_hasPart: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
-    dcterms_isPartOf: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
+    dct_created: Optional[Union[str, XSDDateTime]] = None
+    dct_modified: Optional[Union[str, XSDDateTime]] = None
+    dct_type: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
+    dct_hasPart: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
+    dct_isPartOf: Optional[Union[Union[dict, OwlThing], list[Union[dict, OwlThing]]]] = empty_list()
     prov_generatedAtTime: Optional[Union[Union[str, XSDDateTime], list[Union[str, XSDDateTime]]]] = empty_list()
     fhir_status: Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]] = empty_list()
-    dcterms_creator: Optional[Union[Union[dict, FoafAgent], list[Union[dict, FoafAgent]]]] = empty_list()
+    dct_creator: Optional[Union[Union[dict, FoafAgent], list[Union[dict, FoafAgent]]]] = empty_list()
     saref_hasProperty: Optional[Union[Union[dict, "SarefProperty"], list[Union[dict, "SarefProperty"]]]] = empty_list()
     saref_hasPropertyValue: Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]] = empty_list()
 
@@ -515,23 +515,23 @@ class ProvEntity(OwlThing):
             self.prov_wasAttributedTo = [self.prov_wasAttributedTo] if self.prov_wasAttributedTo is not None else []
         self.prov_wasAttributedTo = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.prov_wasAttributedTo]
 
-        if self.dcterms_created is not None and not isinstance(self.dcterms_created, XSDDateTime):
-            self.dcterms_created = XSDDateTime(self.dcterms_created)
+        if self.dct_created is not None and not isinstance(self.dct_created, XSDDateTime):
+            self.dct_created = XSDDateTime(self.dct_created)
 
-        if self.dcterms_modified is not None and not isinstance(self.dcterms_modified, XSDDateTime):
-            self.dcterms_modified = XSDDateTime(self.dcterms_modified)
+        if self.dct_modified is not None and not isinstance(self.dct_modified, XSDDateTime):
+            self.dct_modified = XSDDateTime(self.dct_modified)
 
-        if not isinstance(self.prov_type, list):
-            self.prov_type = [self.prov_type] if self.prov_type is not None else []
-        self.prov_type = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.prov_type]
+        if not isinstance(self.dct_type, list):
+            self.dct_type = [self.dct_type] if self.dct_type is not None else []
+        self.dct_type = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.dct_type]
 
-        if not isinstance(self.dcterms_hasPart, list):
-            self.dcterms_hasPart = [self.dcterms_hasPart] if self.dcterms_hasPart is not None else []
-        self.dcterms_hasPart = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dcterms_hasPart]
+        if not isinstance(self.dct_hasPart, list):
+            self.dct_hasPart = [self.dct_hasPart] if self.dct_hasPart is not None else []
+        self.dct_hasPart = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dct_hasPart]
 
-        if not isinstance(self.dcterms_isPartOf, list):
-            self.dcterms_isPartOf = [self.dcterms_isPartOf] if self.dcterms_isPartOf is not None else []
-        self.dcterms_isPartOf = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dcterms_isPartOf]
+        if not isinstance(self.dct_isPartOf, list):
+            self.dct_isPartOf = [self.dct_isPartOf] if self.dct_isPartOf is not None else []
+        self.dct_isPartOf = [v if isinstance(v, OwlThing) else OwlThing(**as_dict(v)) for v in self.dct_isPartOf]
 
         if not isinstance(self.prov_generatedAtTime, list):
             self.prov_generatedAtTime = [self.prov_generatedAtTime] if self.prov_generatedAtTime is not None else []
@@ -541,9 +541,9 @@ class ProvEntity(OwlThing):
             self.fhir_status = [self.fhir_status] if self.fhir_status is not None else []
         self.fhir_status = [v if isinstance(v, SarefPropertyValue) else SarefPropertyValue(**as_dict(v)) for v in self.fhir_status]
 
-        if not isinstance(self.dcterms_creator, list):
-            self.dcterms_creator = [self.dcterms_creator] if self.dcterms_creator is not None else []
-        self.dcterms_creator = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.dcterms_creator]
+        if not isinstance(self.dct_creator, list):
+            self.dct_creator = [self.dct_creator] if self.dct_creator is not None else []
+        self.dct_creator = [v if isinstance(v, FoafAgent) else FoafAgent(**as_dict(v)) for v in self.dct_creator]
 
         if not isinstance(self.saref_hasProperty, list):
             self.saref_hasProperty = [self.saref_hasProperty] if self.saref_hasProperty is not None else []
@@ -874,30 +874,30 @@ class QoQuestionnaire(ProvEntity):
 
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
-    dcterms_created: Union[str, XSDDateTime] = None
-    dcterms_modified: Union[str, XSDDateTime] = None
-    dcterms_creator: Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]] = None
+    dct_created: Union[str, XSDDateTime] = None
+    dct_modified: Union[str, XSDDateTime] = None
+    dct_creator: Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]] = None
     fhir_status: Union[Union[dict, "QoQuestionnaireStatus"], list[Union[dict, "QoQuestionnaireStatus"]]] = None
     qo_hasOrderedQuestion: Optional[Union[Union[dict, "QoOrderedQuestion"], list[Union[dict, "QoOrderedQuestion"]]]] = empty_list()
     qo_hasOrderedSection: Optional[Union[Union[dict, "QoOrderedSection"], list[Union[dict, "QoOrderedSection"]]]] = empty_list()
-    dcterms_isPartOf: Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]] = empty_list()
+    dct_isPartOf: Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.dcterms_created):
-            self.MissingRequiredField("dcterms_created")
-        if not isinstance(self.dcterms_created, XSDDateTime):
-            self.dcterms_created = XSDDateTime(self.dcterms_created)
+        if self._is_empty(self.dct_created):
+            self.MissingRequiredField("dct_created")
+        if not isinstance(self.dct_created, XSDDateTime):
+            self.dct_created = XSDDateTime(self.dct_created)
 
-        if self._is_empty(self.dcterms_modified):
-            self.MissingRequiredField("dcterms_modified")
-        if not isinstance(self.dcterms_modified, XSDDateTime):
-            self.dcterms_modified = XSDDateTime(self.dcterms_modified)
+        if self._is_empty(self.dct_modified):
+            self.MissingRequiredField("dct_modified")
+        if not isinstance(self.dct_modified, XSDDateTime):
+            self.dct_modified = XSDDateTime(self.dct_modified)
 
-        if self._is_empty(self.dcterms_creator):
-            self.MissingRequiredField("dcterms_creator")
-        if not isinstance(self.dcterms_creator, list):
-            self.dcterms_creator = [self.dcterms_creator] if self.dcterms_creator is not None else []
-        self.dcterms_creator = [v if isinstance(v, ProvOrganization) else ProvOrganization(**as_dict(v)) for v in self.dcterms_creator]
+        if self._is_empty(self.dct_creator):
+            self.MissingRequiredField("dct_creator")
+        if not isinstance(self.dct_creator, list):
+            self.dct_creator = [self.dct_creator] if self.dct_creator is not None else []
+        self.dct_creator = [v if isinstance(v, ProvOrganization) else ProvOrganization(**as_dict(v)) for v in self.dct_creator]
 
         if self._is_empty(self.fhir_status):
             self.MissingRequiredField("fhir_status")
@@ -913,9 +913,9 @@ class QoQuestionnaire(ProvEntity):
             self.qo_hasOrderedSection = [self.qo_hasOrderedSection] if self.qo_hasOrderedSection is not None else []
         self.qo_hasOrderedSection = [v if isinstance(v, QoOrderedSection) else QoOrderedSection(**as_dict(v)) for v in self.qo_hasOrderedSection]
 
-        if not isinstance(self.dcterms_isPartOf, list):
-            self.dcterms_isPartOf = [self.dcterms_isPartOf] if self.dcterms_isPartOf is not None else []
-        self.dcterms_isPartOf = [v if isinstance(v, SuloProcess) else SuloProcess(**as_dict(v)) for v in self.dcterms_isPartOf]
+        if not isinstance(self.dct_isPartOf, list):
+            self.dct_isPartOf = [self.dct_isPartOf] if self.dct_isPartOf is not None else []
+        self.dct_isPartOf = [v if isinstance(v, SuloProcess) else SuloProcess(**as_dict(v)) for v in self.dct_isPartOf]
 
         super().__post_init__(**kwargs)
 
@@ -990,16 +990,16 @@ class QoSection(ProvEntity):
 
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
-    dcterms_creator: Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]] = None
+    dct_creator: Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]] = None
     qo_hasOrderedQuestion: Optional[Union[Union[dict, "QoOrderedQuestion"], list[Union[dict, "QoOrderedQuestion"]]]] = empty_list()
     qo_hasOrderedSection: Optional[Union[Union[dict, QoOrderedSection], list[Union[dict, QoOrderedSection]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.dcterms_creator):
-            self.MissingRequiredField("dcterms_creator")
-        if not isinstance(self.dcterms_creator, list):
-            self.dcterms_creator = [self.dcterms_creator] if self.dcterms_creator is not None else []
-        self.dcterms_creator = [v if isinstance(v, ProvOrganization) else ProvOrganization(**as_dict(v)) for v in self.dcterms_creator]
+        if self._is_empty(self.dct_creator):
+            self.MissingRequiredField("dct_creator")
+        if not isinstance(self.dct_creator, list):
+            self.dct_creator = [self.dct_creator] if self.dct_creator is not None else []
+        self.dct_creator = [v if isinstance(v, ProvOrganization) else ProvOrganization(**as_dict(v)) for v in self.dct_creator]
 
         if not isinstance(self.qo_hasOrderedQuestion, list):
             self.qo_hasOrderedQuestion = [self.qo_hasOrderedQuestion] if self.qo_hasOrderedQuestion is not None else []
@@ -1080,8 +1080,8 @@ class QoQuestion(ProvEntity):
     rdfs_label: Union[str, list[str]] = None
     rdfs_comment: Union[str, list[str]] = None
     qo_tag: Union[str, list[str]] = None
-    prov_type: Union[Union[str, "QoQuestionType"], list[Union[str, "QoQuestionType"]]] = None
-    dcterms_creator: Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]] = None
+    dct_type: Union[Union[str, "QoQuestionType"], list[Union[str, "QoQuestionType"]]] = None
+    dct_creator: Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]] = None
     qo_multivalued: Optional[Union[bool, Bool]] = False
     qo_numericalParams: Optional[Union[dict, NumericalParams]] = None
     qo_codingParams: Optional[Union[Union[dict, ValueCoding], list[Union[dict, ValueCoding]]]] = empty_list()
@@ -1095,17 +1095,17 @@ class QoQuestion(ProvEntity):
             self.qo_tag = [self.qo_tag] if self.qo_tag is not None else []
         self.qo_tag = [v if isinstance(v, str) else str(v) for v in self.qo_tag]
 
-        if self._is_empty(self.prov_type):
-            self.MissingRequiredField("prov_type")
-        if not isinstance(self.prov_type, list):
-            self.prov_type = [self.prov_type] if self.prov_type is not None else []
-        self.prov_type = [v if isinstance(v, QoQuestionType) else QoQuestionType(v) for v in self.prov_type]
+        if self._is_empty(self.dct_type):
+            self.MissingRequiredField("dct_type")
+        if not isinstance(self.dct_type, list):
+            self.dct_type = [self.dct_type] if self.dct_type is not None else []
+        self.dct_type = [v if isinstance(v, QoQuestionType) else QoQuestionType(v) for v in self.dct_type]
 
-        if self._is_empty(self.dcterms_creator):
-            self.MissingRequiredField("dcterms_creator")
-        if not isinstance(self.dcterms_creator, list):
-            self.dcterms_creator = [self.dcterms_creator] if self.dcterms_creator is not None else []
-        self.dcterms_creator = [v if isinstance(v, ProvOrganization) else ProvOrganization(**as_dict(v)) for v in self.dcterms_creator]
+        if self._is_empty(self.dct_creator):
+            self.MissingRequiredField("dct_creator")
+        if not isinstance(self.dct_creator, list):
+            self.dct_creator = [self.dct_creator] if self.dct_creator is not None else []
+        self.dct_creator = [v if isinstance(v, ProvOrganization) else ProvOrganization(**as_dict(v)) for v in self.dct_creator]
 
         if self.qo_multivalued is not None and not isinstance(self.qo_multivalued, Bool):
             self.qo_multivalued = Bool(self.qo_multivalued)
@@ -1142,11 +1142,11 @@ class QoQuestionnaireResponse(ProvEntity):
     rdfs_comment: Union[str, list[str]] = None
     qo_responds: Union[dict, QoQuestionnaire] = None
     qo_hasAnswer: Union[Union[dict, "QoAnswer"], list[Union[dict, "QoAnswer"]]] = None
-    dcterms_created: Union[str, XSDDateTime] = None
-    dcterms_modified: Union[str, XSDDateTime] = None
+    dct_created: Union[str, XSDDateTime] = None
+    dct_modified: Union[str, XSDDateTime] = None
     prov_wasAttributedTo: Union[Union[dict, FoafPerson], list[Union[dict, FoafPerson]]] = None
     fhir_status: Union[Union[dict, "QoQuestionnaireResponseStatus"], list[Union[dict, "QoQuestionnaireResponseStatus"]]] = None
-    dcterms_isPartOf: Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]] = empty_list()
+    dct_isPartOf: Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.qo_responds):
@@ -1160,15 +1160,15 @@ class QoQuestionnaireResponse(ProvEntity):
             self.qo_hasAnswer = [self.qo_hasAnswer] if self.qo_hasAnswer is not None else []
         self.qo_hasAnswer = [v if isinstance(v, QoAnswer) else QoAnswer(**as_dict(v)) for v in self.qo_hasAnswer]
 
-        if self._is_empty(self.dcterms_created):
-            self.MissingRequiredField("dcterms_created")
-        if not isinstance(self.dcterms_created, XSDDateTime):
-            self.dcterms_created = XSDDateTime(self.dcterms_created)
+        if self._is_empty(self.dct_created):
+            self.MissingRequiredField("dct_created")
+        if not isinstance(self.dct_created, XSDDateTime):
+            self.dct_created = XSDDateTime(self.dct_created)
 
-        if self._is_empty(self.dcterms_modified):
-            self.MissingRequiredField("dcterms_modified")
-        if not isinstance(self.dcterms_modified, XSDDateTime):
-            self.dcterms_modified = XSDDateTime(self.dcterms_modified)
+        if self._is_empty(self.dct_modified):
+            self.MissingRequiredField("dct_modified")
+        if not isinstance(self.dct_modified, XSDDateTime):
+            self.dct_modified = XSDDateTime(self.dct_modified)
 
         if self._is_empty(self.prov_wasAttributedTo):
             self.MissingRequiredField("prov_wasAttributedTo")
@@ -1182,9 +1182,9 @@ class QoQuestionnaireResponse(ProvEntity):
             self.fhir_status = [self.fhir_status] if self.fhir_status is not None else []
         self.fhir_status = [v if isinstance(v, QoQuestionnaireResponseStatus) else QoQuestionnaireResponseStatus(**as_dict(v)) for v in self.fhir_status]
 
-        if not isinstance(self.dcterms_isPartOf, list):
-            self.dcterms_isPartOf = [self.dcterms_isPartOf] if self.dcterms_isPartOf is not None else []
-        self.dcterms_isPartOf = [v if isinstance(v, SuloProcess) else SuloProcess(**as_dict(v)) for v in self.dcterms_isPartOf]
+        if not isinstance(self.dct_isPartOf, list):
+            self.dct_isPartOf = [self.dct_isPartOf] if self.dct_isPartOf is not None else []
+        self.dct_isPartOf = [v if isinstance(v, SuloProcess) else SuloProcess(**as_dict(v)) for v in self.dct_isPartOf]
 
         super().__post_init__(**kwargs)
 
@@ -1361,23 +1361,23 @@ slots.rdfs_label = Slot(uri=RDFS.label, name="rdfs_label", curie=RDFS.curie('lab
 slots.rdfs_comment = Slot(uri=RDFS.comment, name="rdfs_comment", curie=RDFS.curie('comment'),
                    model_uri=QO.rdfs_comment, domain=OwlThing, range=Union[str, list[str]])
 
-slots.owl_versionInfo = Slot(uri=OWL.versionInfo, name="owl_versionInfo", curie=OWL.curie('versionInfo'),
-                   model_uri=QO.owl_versionInfo, domain=OwlThing, range=Optional[str])
+slots.saref_hasVersion = Slot(uri=SAREF.hasVersion, name="saref_hasVersion", curie=SAREF.curie('hasVersion'),
+                   model_uri=QO.saref_hasVersion, domain=OwlThing, range=Optional[str])
 
-slots.dcterms_isPartOf = Slot(uri=DCTERMS.isPartOf, name="dcterms_isPartOf", curie=DCTERMS.curie('isPartOf'),
-                   model_uri=QO.dcterms_isPartOf, domain=OwlThing, range=Optional[Union[Union[dict, "OwlThing"], list[Union[dict, "OwlThing"]]]])
+slots.dct_isPartOf = Slot(uri=DCT.isPartOf, name="dct_isPartOf", curie=DCT.curie('isPartOf'),
+                   model_uri=QO.dct_isPartOf, domain=OwlThing, range=Optional[Union[Union[dict, "OwlThing"], list[Union[dict, "OwlThing"]]]])
 
-slots.dcterms_hasPart = Slot(uri=DCTERMS.hasPart, name="dcterms_hasPart", curie=DCTERMS.curie('hasPart'),
-                   model_uri=QO.dcterms_hasPart, domain=OwlThing, range=Optional[Union[Union[dict, "OwlThing"], list[Union[dict, "OwlThing"]]]])
+slots.dct_hasPart = Slot(uri=DCT.hasPart, name="dct_hasPart", curie=DCT.curie('hasPart'),
+                   model_uri=QO.dct_hasPart, domain=OwlThing, range=Optional[Union[Union[dict, "OwlThing"], list[Union[dict, "OwlThing"]]]])
 
-slots.prov_type = Slot(uri=PROV.type, name="prov_type", curie=PROV.curie('type'),
-                   model_uri=QO.prov_type, domain=OwlThing, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
+slots.dct_type = Slot(uri=DCT.type, name="dct_type", curie=DCT.curie('type'),
+                   model_uri=QO.dct_type, domain=OwlThing, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
 
 slots.fhir_status = Slot(uri=FHIR['resource-status'], name="fhir_status", curie=FHIR.curie('resource-status'),
                    model_uri=QO.fhir_status, domain=OwlThing, range=Optional[Union[Union[dict, "SarefPropertyValue"], list[Union[dict, "SarefPropertyValue"]]]])
 
-slots.dcterms_creator = Slot(uri=DCTERMS.creator, name="dcterms_creator", curie=DCTERMS.curie('creator'),
-                   model_uri=QO.dcterms_creator, domain=OwlThing, range=Optional[Union[Union[dict, "FoafAgent"], list[Union[dict, "FoafAgent"]]]])
+slots.dct_creator = Slot(uri=DCT.creator, name="dct_creator", curie=DCT.curie('creator'),
+                   model_uri=QO.dct_creator, domain=OwlThing, range=Optional[Union[Union[dict, "FoafAgent"], list[Union[dict, "FoafAgent"]]]])
 
 slots.saref_hasProperty = Slot(uri=SAREF.hasProperty, name="saref_hasProperty", curie=SAREF.curie('hasProperty'),
                    model_uri=QO.saref_hasProperty, domain=OwlThing, range=Optional[Union[Union[dict, "SarefProperty"], list[Union[dict, "SarefProperty"]]]], mappings = [SSN["hasProperty"]])
@@ -1415,11 +1415,11 @@ slots.prov_atTime = Slot(uri=PROV.atTime, name="prov_atTime", curie=PROV.curie('
 slots.time_hasDuration = Slot(uri=TIME.hasDuration, name="time_hasDuration", curie=TIME.curie('hasDuration'),
                    model_uri=QO.time_hasDuration, domain=None, range=Optional[Union[dict, TimeDuration]], mappings = [SPHN["hasDuration"]])
 
-slots.dcterms_created = Slot(uri=DCTERMS.created, name="dcterms_created", curie=DCTERMS.curie('created'),
-                   model_uri=QO.dcterms_created, domain=None, range=Optional[Union[str, XSDDateTime]])
+slots.dct_created = Slot(uri=DCT.created, name="dct_created", curie=DCT.curie('created'),
+                   model_uri=QO.dct_created, domain=None, range=Optional[Union[str, XSDDateTime]])
 
-slots.dcterms_modified = Slot(uri=DCTERMS.modified, name="dcterms_modified", curie=DCTERMS.curie('modified'),
-                   model_uri=QO.dcterms_modified, domain=None, range=Optional[Union[str, XSDDateTime]])
+slots.dct_modified = Slot(uri=DCT.modified, name="dct_modified", curie=DCT.curie('modified'),
+                   model_uri=QO.dct_modified, domain=None, range=Optional[Union[str, XSDDateTime]])
 
 slots.saref_isValueOfProperty = Slot(uri=SAREF.isValueOfProperty, name="saref_isValueOfProperty", curie=SAREF.curie('isValueOfProperty'),
                    model_uri=QO.saref_isValueOfProperty, domain=SarefPropertyValue, range=Optional[Union[dict, SarefProperty]])
@@ -1558,17 +1558,17 @@ slots.qoAnswer__qo_answerValue = Slot(uri=QO.answerValue, name="qoAnswer__qo_ans
 slots.qoAnswer__qo_isEmpty = Slot(uri=QO.isEmpty, name="qoAnswer__qo_isEmpty", curie=QO.curie('isEmpty'),
                    model_uri=QO.qoAnswer__qo_isEmpty, domain=None, range=Optional[Union[bool, Bool]])
 
-slots.qo_Questionnaire_dcterms_created = Slot(uri=DCTERMS.created, name="qo_Questionnaire_dcterms_created", curie=DCTERMS.curie('created'),
-                   model_uri=QO.qo_Questionnaire_dcterms_created, domain=QoQuestionnaire, range=Union[str, XSDDateTime])
+slots.qo_Questionnaire_dct_created = Slot(uri=DCT.created, name="qo_Questionnaire_dct_created", curie=DCT.curie('created'),
+                   model_uri=QO.qo_Questionnaire_dct_created, domain=QoQuestionnaire, range=Union[str, XSDDateTime])
 
-slots.qo_Questionnaire_dcterms_modified = Slot(uri=DCTERMS.modified, name="qo_Questionnaire_dcterms_modified", curie=DCTERMS.curie('modified'),
-                   model_uri=QO.qo_Questionnaire_dcterms_modified, domain=QoQuestionnaire, range=Union[str, XSDDateTime], mappings = [PROV["endedAtTime"], FHIR["Questionnaire.date"]])
+slots.qo_Questionnaire_dct_modified = Slot(uri=DCT.modified, name="qo_Questionnaire_dct_modified", curie=DCT.curie('modified'),
+                   model_uri=QO.qo_Questionnaire_dct_modified, domain=QoQuestionnaire, range=Union[str, XSDDateTime], mappings = [PROV["endedAtTime"], FHIR["Questionnaire.date"]])
 
-slots.qo_Questionnaire_dcterms_creator = Slot(uri=DCTERMS.creator, name="qo_Questionnaire_dcterms_creator", curie=DCTERMS.curie('creator'),
-                   model_uri=QO.qo_Questionnaire_dcterms_creator, domain=QoQuestionnaire, range=Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]], mappings = [FHIR["Questionnaire.author"]])
+slots.qo_Questionnaire_dct_creator = Slot(uri=DCT.creator, name="qo_Questionnaire_dct_creator", curie=DCT.curie('creator'),
+                   model_uri=QO.qo_Questionnaire_dct_creator, domain=QoQuestionnaire, range=Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]], mappings = [FHIR["Questionnaire.author"]])
 
-slots.qo_Questionnaire_dcterms_isPartOf = Slot(uri=DCTERMS.isPartOf, name="qo_Questionnaire_dcterms_isPartOf", curie=DCTERMS.curie('isPartOf'),
-                   model_uri=QO.qo_Questionnaire_dcterms_isPartOf, domain=QoQuestionnaire, range=Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]])
+slots.qo_Questionnaire_dct_isPartOf = Slot(uri=DCT.isPartOf, name="qo_Questionnaire_dct_isPartOf", curie=DCT.curie('isPartOf'),
+                   model_uri=QO.qo_Questionnaire_dct_isPartOf, domain=QoQuestionnaire, range=Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]])
 
 slots.qo_Questionnaire_fhir_status = Slot(uri=FHIR['resource-status'], name="qo_Questionnaire_fhir_status", curie=FHIR.curie('resource-status'),
                    model_uri=QO.qo_Questionnaire_fhir_status, domain=QoQuestionnaire, range=Union[Union[dict, "QoQuestionnaireStatus"], list[Union[dict, "QoQuestionnaireStatus"]]])
@@ -1585,8 +1585,8 @@ slots.qo_QuestionnaireStatus_saref_hasValue = Slot(uri=SAREF.hasValue, name="qo_
 slots.qo_OrderedSection_qo_order = Slot(uri=QO.order, name="qo_OrderedSection_qo_order", curie=QO.curie('order'),
                    model_uri=QO.qo_OrderedSection_qo_order, domain=QoOrderedSection, range=int)
 
-slots.qo_Section_dcterms_creator = Slot(uri=DCTERMS.creator, name="qo_Section_dcterms_creator", curie=DCTERMS.curie('creator'),
-                   model_uri=QO.qo_Section_dcterms_creator, domain=QoSection, range=Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]], mappings = [FHIR["Questionnaire.author"]])
+slots.qo_Section_dct_creator = Slot(uri=DCT.creator, name="qo_Section_dct_creator", curie=DCT.curie('creator'),
+                   model_uri=QO.qo_Section_dct_creator, domain=QoSection, range=Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]], mappings = [FHIR["Questionnaire.author"]])
 
 slots.qo_Section_qo_hasOrderedQuestion = Slot(uri=QO.hasOrderedQuestion, name="qo_Section_qo_hasOrderedQuestion", curie=QO.curie('hasOrderedQuestion'),
                    model_uri=QO.qo_Section_qo_hasOrderedQuestion, domain=QoSection, range=Optional[Union[Union[dict, "QoOrderedQuestion"], list[Union[dict, "QoOrderedQuestion"]]]])
@@ -1597,20 +1597,20 @@ slots.qo_Section_qo_hasOrderedSection = Slot(uri=QO.hasOrderedSection, name="qo_
 slots.qo_OrderedQuestion_qo_order = Slot(uri=QO.order, name="qo_OrderedQuestion_qo_order", curie=QO.curie('order'),
                    model_uri=QO.qo_OrderedQuestion_qo_order, domain=QoOrderedQuestion, range=int)
 
-slots.qo_Question_prov_type = Slot(uri=PROV.type, name="qo_Question_prov_type", curie=PROV.curie('type'),
-                   model_uri=QO.qo_Question_prov_type, domain=QoQuestion, range=Union[Union[str, "QoQuestionType"], list[Union[str, "QoQuestionType"]]])
+slots.qo_Question_dct_type = Slot(uri=DCT.type, name="qo_Question_dct_type", curie=DCT.curie('type'),
+                   model_uri=QO.qo_Question_dct_type, domain=QoQuestion, range=Union[Union[str, "QoQuestionType"], list[Union[str, "QoQuestionType"]]])
 
-slots.qo_Question_dcterms_creator = Slot(uri=DCTERMS.creator, name="qo_Question_dcterms_creator", curie=DCTERMS.curie('creator'),
-                   model_uri=QO.qo_Question_dcterms_creator, domain=QoQuestion, range=Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]])
+slots.qo_Question_dct_creator = Slot(uri=DCT.creator, name="qo_Question_dct_creator", curie=DCT.curie('creator'),
+                   model_uri=QO.qo_Question_dct_creator, domain=QoQuestion, range=Union[Union[dict, ProvOrganization], list[Union[dict, ProvOrganization]]])
 
-slots.qo_QuestionnaireResponse_dcterms_created = Slot(uri=DCTERMS.created, name="qo_QuestionnaireResponse_dcterms_created", curie=DCTERMS.curie('created'),
-                   model_uri=QO.qo_QuestionnaireResponse_dcterms_created, domain=QoQuestionnaireResponse, range=Union[str, XSDDateTime], mappings = [FHIR["QuestionnaireResponse.authored"]])
+slots.qo_QuestionnaireResponse_dct_created = Slot(uri=DCT.created, name="qo_QuestionnaireResponse_dct_created", curie=DCT.curie('created'),
+                   model_uri=QO.qo_QuestionnaireResponse_dct_created, domain=QoQuestionnaireResponse, range=Union[str, XSDDateTime], mappings = [FHIR["QuestionnaireResponse.authored"]])
 
-slots.qo_QuestionnaireResponse_dcterms_modified = Slot(uri=DCTERMS.modified, name="qo_QuestionnaireResponse_dcterms_modified", curie=DCTERMS.curie('modified'),
-                   model_uri=QO.qo_QuestionnaireResponse_dcterms_modified, domain=QoQuestionnaireResponse, range=Union[str, XSDDateTime], mappings = [PROV["endedAtTime"]])
+slots.qo_QuestionnaireResponse_dct_modified = Slot(uri=DCT.modified, name="qo_QuestionnaireResponse_dct_modified", curie=DCT.curie('modified'),
+                   model_uri=QO.qo_QuestionnaireResponse_dct_modified, domain=QoQuestionnaireResponse, range=Union[str, XSDDateTime], mappings = [PROV["endedAtTime"]])
 
-slots.qo_QuestionnaireResponse_dcterms_isPartOf = Slot(uri=DCTERMS.isPartOf, name="qo_QuestionnaireResponse_dcterms_isPartOf", curie=DCTERMS.curie('isPartOf'),
-                   model_uri=QO.qo_QuestionnaireResponse_dcterms_isPartOf, domain=QoQuestionnaireResponse, range=Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]])
+slots.qo_QuestionnaireResponse_dct_isPartOf = Slot(uri=DCT.isPartOf, name="qo_QuestionnaireResponse_dct_isPartOf", curie=DCT.curie('isPartOf'),
+                   model_uri=QO.qo_QuestionnaireResponse_dct_isPartOf, domain=QoQuestionnaireResponse, range=Optional[Union[Union[dict, SuloProcess], list[Union[dict, SuloProcess]]]])
 
 slots.qo_QuestionnaireResponse_prov_wasAttributedTo = Slot(uri=PROV.wasAttributedTo, name="qo_QuestionnaireResponse_prov_wasAttributedTo", curie=PROV.curie('wasAttributedTo'),
                    model_uri=QO.qo_QuestionnaireResponse_prov_wasAttributedTo, domain=QoQuestionnaireResponse, range=Union[Union[dict, FoafPerson], list[Union[dict, FoafPerson]]])

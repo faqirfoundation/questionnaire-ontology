@@ -23,42 +23,53 @@ URI: [qo:Question](https://ns.faqir.org/q-o#Question)
       ProvEntity <|-- QoQuestion
         click ProvEntity href "../ProvEntity"
       
-      QoQuestion : dcterms_created
+      QoQuestion : dct_created
         
-      QoQuestion : dcterms_creator
+      QoQuestion : dct_creator
         
           
     
         
         
-        QoQuestion --> "1..*" ProvOrganization : dcterms_creator
+        QoQuestion --> "1..*" ProvOrganization : dct_creator
         click ProvOrganization href "../ProvOrganization"
     
 
         
-      QoQuestion : dcterms_hasPart
+      QoQuestion : dct_hasPart
         
           
     
         
         
-        QoQuestion --> "*" OwlThing : dcterms_hasPart
+        QoQuestion --> "*" OwlThing : dct_hasPart
         click OwlThing href "../OwlThing"
     
 
         
-      QoQuestion : dcterms_isPartOf
+      QoQuestion : dct_isPartOf
         
           
     
         
         
-        QoQuestion --> "*" OwlThing : dcterms_isPartOf
+        QoQuestion --> "*" OwlThing : dct_isPartOf
         click OwlThing href "../OwlThing"
     
 
         
-      QoQuestion : dcterms_modified
+      QoQuestion : dct_modified
+        
+      QoQuestion : dct_type
+        
+          
+    
+        
+        
+        QoQuestion --> "1..*" QoQuestionType : dct_type
+        click QoQuestionType href "../QoQuestionType"
+    
+
         
       QoQuestion : fhir_status
         
@@ -71,8 +82,6 @@ URI: [qo:Question](https://ns.faqir.org/q-o#Question)
     
 
         
-      QoQuestion : owl_versionInfo
-        
       QoQuestion : prov_generatedAtTime
         
       QoQuestion : prov_hadPrimarySource
@@ -83,17 +92,6 @@ URI: [qo:Question](https://ns.faqir.org/q-o#Question)
         
         QoQuestion --> "*" ProvEntity : prov_hadPrimarySource
         click ProvEntity href "../ProvEntity"
-    
-
-        
-      QoQuestion : prov_type
-        
-          
-    
-        
-        
-        QoQuestion --> "1..*" QoQuestionType : prov_type
-        click QoQuestionType href "../QoQuestionType"
     
 
         
@@ -199,6 +197,8 @@ URI: [qo:Question](https://ns.faqir.org/q-o#Question)
     
 
         
+      QoQuestion : saref_hasVersion
+        
       
 ```
 
@@ -227,17 +227,17 @@ URI: [qo:Question](https://ns.faqir.org/q-o#Question)
 | [qo_codingOrdinal](qo_codingOrdinal.md) | 0..1 <br/> [Boolean](Boolean.md) | Specifies whether permissible selection options possess a meaningful inherent... | direct |
 | [qo_intervalParams](qo_intervalParams.md) | 0..1 <br/> [IntervalParams](IntervalParams.md) | Defines lower and upper boundary limits bounding acceptable numeric values | direct |
 | [prov_wasAttributedTo](prov_wasAttributedTo.md) | * <br/> [FoafAgent](FoafAgent.md) | Attribution is the ascribing of an entity to an agent | [ProvEntity](ProvEntity.md) |
-| [dcterms_created](dcterms_created.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was created | [ProvEntity](ProvEntity.md) |
-| [dcterms_modified](dcterms_modified.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was last updated | [ProvEntity](ProvEntity.md) |
-| [prov_type](prov_type.md) | 1..* <br/> [QoQuestionType](QoQuestionType.md) | Type of the question (e | [ProvEntity](ProvEntity.md) |
-| [dcterms_hasPart](dcterms_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [ProvEntity](ProvEntity.md) |
-| [dcterms_isPartOf](dcterms_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | [ProvEntity](ProvEntity.md) |
+| [dct_created](dct_created.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was created | [ProvEntity](ProvEntity.md) |
+| [dct_modified](dct_modified.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was last updated | [ProvEntity](ProvEntity.md) |
+| [dct_type](dct_type.md) | 1..* <br/> [QoQuestionType](QoQuestionType.md) | Type of the question (e | [ProvEntity](ProvEntity.md) |
+| [dct_hasPart](dct_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [ProvEntity](ProvEntity.md) |
+| [dct_isPartOf](dct_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | [ProvEntity](ProvEntity.md) |
 | [prov_generatedAtTime](prov_generatedAtTime.md) | * <br/> [Datetime](Datetime.md) | The time at which an entity was completely created and is available for use | [ProvEntity](ProvEntity.md) |
 | [fhir_status](fhir_status.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | A code specifying the state of the observation/procedure/questionnaire | [ProvEntity](ProvEntity.md) |
-| [dcterms_creator](dcterms_creator.md) | 1..* <br/> [ProvOrganization](ProvOrganization.md) | An entity responsible for making the resource | [ProvEntity](ProvEntity.md) |
+| [dct_creator](dct_creator.md) | 1..* <br/> [ProvOrganization](ProvOrganization.md) | An entity responsible for making the resource | [ProvEntity](ProvEntity.md) |
 | [saref_hasProperty](saref_hasProperty.md) | * <br/> [SarefProperty](SarefProperty.md) | Links a feature kind or a feature of interest to one of its properties | [ProvEntity](ProvEntity.md) |
 | [saref_hasPropertyValue](saref_hasPropertyValue.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | Links a feature kind, a feature of interest, or a property of interest, to a ... | [ProvEntity](ProvEntity.md) |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | [OwlThing](OwlThing.md) |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | [OwlThing](OwlThing.md) |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | [OwlThing](OwlThing.md) |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | [OwlThing](OwlThing.md) |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | [OwlThing](OwlThing.md) |
@@ -309,14 +309,14 @@ slots:
 - qo_temporalValidity
 - qo_conditionalValidity
 slot_usage:
-  prov_type:
-    name: prov_type
+  dct_type:
+    name: dct_type
     description: Type of the question (e.g., choice, openChoice, numberInterval, decimal,
       dateTime, text). Determines valid answers.
     range: qo_QuestionType
     required: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     range: prov_Organization
     required: true
 attributes:
@@ -385,8 +385,8 @@ class_uri: qo:Question
 rules:
 - preconditions:
     slot_conditions:
-      prov_type:
-        name: prov_type
+      dct_type:
+        name: dct_type
         equals_string_in:
         - choice
         - openChoice
@@ -395,11 +395,11 @@ rules:
       qo_codingParams:
         name: qo_codingParams
         required: true
-  description: If prov_type is 'choice' or 'openChoice', codingParams is required.
+  description: If dct_type is 'choice' or 'openChoice', codingParams is required.
 - preconditions:
     slot_conditions:
-      prov_type:
-        name: prov_type
+      dct_type:
+        name: dct_type
         equals_string_in:
         - numberInterval
   postconditions:
@@ -410,12 +410,12 @@ rules:
       qo_intervalParams:
         name: qo_intervalParams
         required: true
-  description: If prov_type is 'numberInterval', numericalParams and intervalParams
+  description: If dct_type is 'numberInterval', numericalParams and intervalParams
     are required.
 - preconditions:
     slot_conditions:
-      prov_type:
-        name: prov_type
+      dct_type:
+        name: dct_type
         equals_string_in:
         - decimal
   postconditions:
@@ -423,7 +423,7 @@ rules:
       qo_numericalParams:
         name: qo_numericalParams
         required: true
-  description: If prov_type is 'decimal', numericalParams is required.
+  description: If dct_type is 'decimal', numericalParams is required.
 
 ```
 </details>
@@ -440,14 +440,14 @@ narrow_mappings:
 - fhir:Questionnaire.item.where(type='question')
 is_a: prov_Entity
 slot_usage:
-  prov_type:
-    name: prov_type
+  dct_type:
+    name: dct_type
     description: Type of the question (e.g., choice, openChoice, numberInterval, decimal,
       dateTime, text). Determines valid answers.
     range: qo_QuestionType
     required: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     range: prov_Organization
     required: true
 attributes:
@@ -605,32 +605,32 @@ attributes:
     range: foaf_Agent
     required: false
     multivalued: true
-  dcterms_created:
-    name: dcterms_created
+  dct_created:
+    name: dct_created
     description: The date and time when the entity was created.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:created
-    alias: dcterms_created
+    slot_uri: dct:created
+    alias: dct_created
     owner: qo_Question
     domain_of:
     - prov_Entity
     range: datetime
     required: false
-  dcterms_modified:
-    name: dcterms_modified
+  dct_modified:
+    name: dct_modified
     description: The date and time when the entity was last updated.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:modified
-    alias: dcterms_modified
+    slot_uri: dct:modified
+    alias: dct_modified
     owner: qo_Question
     domain_of:
     - prov_Entity
     range: datetime
     required: false
-  prov_type:
-    name: prov_type
+  dct_type:
+    name: dct_type
     description: Type of the question (e.g., choice, openChoice, numberInterval, decimal,
       dateTime, text). Determines valid answers.
     from_schema: https://ns.faqir.org/q-o
@@ -640,8 +640,8 @@ attributes:
     narrow_mappings:
     - schema:procedureType
     rank: 1000
-    slot_uri: prov:type
-    alias: prov_type
+    slot_uri: dct:type
+    alias: dct_type
     owner: qo_Question
     domain_of:
     - foaf_Agent
@@ -650,37 +650,37 @@ attributes:
     range: qo_QuestionType
     required: true
     multivalued: true
-  dcterms_hasPart:
-    name: dcterms_hasPart
+  dct_hasPart:
+    name: dct_hasPart
     description: A related resource that is included either physically or logically
       in the described resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:hasPart
-    alias: dcterms_hasPart
+    slot_uri: dct:hasPart
+    alias: dct_hasPart
     owner: qo_Question
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_isPartOf
+    inverse: dct_isPartOf
     range: owl_Thing
     required: false
     multivalued: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: A related resource in which the described resource is physically
       or logically included.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:isPartOf
-    alias: dcterms_isPartOf
+    slot_uri: dct:isPartOf
+    alias: dct_isPartOf
     owner: qo_Question
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_hasPart
+    inverse: dct_hasPart
     range: owl_Thing
     required: false
     multivalued: true
@@ -719,13 +719,13 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     description: An entity responsible for making the resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:creator
-    alias: dcterms_creator
+    slot_uri: dct:creator
+    alias: dct_creator
     owner: qo_Question
     domain_of:
     - foaf_Agent
@@ -771,19 +771,14 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: qo_Question
     domain_of:
     - owl_Thing
@@ -869,8 +864,8 @@ class_uri: qo:Question
 rules:
 - preconditions:
     slot_conditions:
-      prov_type:
-        name: prov_type
+      dct_type:
+        name: dct_type
         equals_string_in:
         - choice
         - openChoice
@@ -879,11 +874,11 @@ rules:
       qo_codingParams:
         name: qo_codingParams
         required: true
-  description: If prov_type is 'choice' or 'openChoice', codingParams is required.
+  description: If dct_type is 'choice' or 'openChoice', codingParams is required.
 - preconditions:
     slot_conditions:
-      prov_type:
-        name: prov_type
+      dct_type:
+        name: dct_type
         equals_string_in:
         - numberInterval
   postconditions:
@@ -894,12 +889,12 @@ rules:
       qo_intervalParams:
         name: qo_intervalParams
         required: true
-  description: If prov_type is 'numberInterval', numericalParams and intervalParams
+  description: If dct_type is 'numberInterval', numericalParams and intervalParams
     are required.
 - preconditions:
     slot_conditions:
-      prov_type:
-        name: prov_type
+      dct_type:
+        name: dct_type
         equals_string_in:
         - decimal
   postconditions:
@@ -907,7 +902,7 @@ rules:
       qo_numericalParams:
         name: qo_numericalParams
         required: true
-  description: If prov_type is 'decimal', numericalParams is required.
+  description: If dct_type is 'decimal', numericalParams is required.
 
 ```
 </details>

@@ -1,5 +1,5 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix fhir: <http://hl7.org/fhir/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix omop: <https://www.ohdsi.org/data-standardization/> .
@@ -41,10 +41,10 @@
 ### Ordered Questions: 4 Ordered questions
 <https://pods.faqir.org/questionnaire_KPNI_Timeline_2_0> a qo:Questionnaire ;
     rdfs:label "YourTimeline helps you and your therapist connect symptoms, emotions, life events, and lifestyle to uncover patterns and support lasting change. To get the best possible insights we will ask a few questions this may take 5 minutes to complete."@en ;
-    dcterms:created "2026-11-01T11:52:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T11:52:00+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-11-01T11:52:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T11:52:00+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     rdfs:comment "Collaboration between KPNI & Qwenda."@en ;
     qo:hasOrderedSection <https://pods.faqir.org/orderedSection_KPNI_Timeline_2_0_01>,
         <https://pods.faqir.org/orderedSection_KPNI_Timeline_2_0_02>,
@@ -78,10 +78,10 @@
 
 <https://pods.faqir.org/section_KPNI_Timeline_01> a qo:Section ;
     rdfs:label "Your concern"@en ;
-    dcterms:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T13:03:38.431356+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T13:03:38.431356+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     #rdfs:comment ""@en ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_KPNI_Timeline_01_01>, 
         <https://pods.faqir.org/orderedquestion_KPNI_Timeline_01_02>, 
@@ -109,10 +109,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_01_01_v01> a qo:Question ;
     rdfs:label "What's the main health issue you'd like help with?"@en ;
     rdfs:comment "For example: Lower back pain, tiredness, loss of energy"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:55607006 ; # Problem (finding)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ; #Single choice in Figma?
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ; #Single choice in Figma?
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -120,10 +120,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_01_01_v02> a qo:Question ;
     rdfs:label "Name the main health issue you'd like to address"@en ;
     rdfs:comment "For example: Lower back pain, tiredness, loss of energy"@en ;
-    owl:versionInfo "2.0.0" ;
+    saref:hasVersion "2.0.0" ;
     qo:tag snomed:55607006 ; # Problem (finding)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ; #Single choice in Figma?
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ; #Single choice in Figma?
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -137,10 +137,10 @@
 
 <https://pods.faqir.org/question_KPNI_Timeline_01_02> a qo:Question ;
     rdfs:label "What is the current impact of this <answer_KPNI_Timeline_01_01_v02> on your life?"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:273807008 ; # Sickness impact profile (assessment scale)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ; 
     qo:codingParams [ a fhir:Coding ;
             fhir:code "0" ;
             fhir:display "None"@en ],
@@ -187,10 +187,10 @@
 
 <https://pods.faqir.org/question_KPNI_Timeline_01_03> a qo:Question ;
     rdfs:label "Can you remember when this <answer_KPNI_Timeline_01_01_v02> started?"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:385652002 ; # Started (qualifier value)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ; 
     qo:codingParams [ a fhir:Coding ;
             fhir:code "0" ;
             fhir:display "Yes, I know the exact date"@en ],
@@ -211,10 +211,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_01_04> a qo:Question ;
     rdfs:label "When do you estimate it started?"@en ;
     rdfs:comment "If you don't know the exact date, a rough estimate of when it happened is fine too."@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:385652002 ; # Started (qualifier value)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#dateTime> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#dateTime> ; 
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -229,10 +229,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_01_05> a qo:Question ;
     rdfs:label "Can you describe this <answer_KPNI_Timeline_01_01_v02> in a bit more detail?"@en ;
     rdfs:comment "E.g., 'It started three days ago and gets worse in the evening.'"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:55607006 ; # Problem (finding)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ; 
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -252,10 +252,10 @@
 
 <https://pods.faqir.org/section_KPNI_Timeline_02> a qo:Section ;
     rdfs:label "Before it started"@en ;
-    dcterms:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     #rdfs:comment ""@en ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_KPNI_Timeline_02_01>, 
         <https://pods.faqir.org/orderedquestion_KPNI_Timeline_02_02>, 
@@ -281,10 +281,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_02_01> a qo:Question ;
     rdfs:label "What were the most important events in your life 12 - 24 months leading up to this <answer_KPNI_Timeline_01_01_v02> starting?"@en ;
     rdfs:comment "E.g., 'Started a new, highly demanding job' or 'Lost a loved one'"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:160476009 ; # Social / personal history observable (observable entity)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ;
     qo:multivalued true ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -299,10 +299,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_02_02> a qo:Question ;
     rdfs:label "Which of these experiences had the most impact on you? <answer_KPNI_Timeline_02_01>"@en ;
     rdfs:comment "E.g., 'Started a new, highly demanding job' or 'Lost a loved one'"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:273807008 ; # Sickness impact profile (assessment scale)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "0" ;
             fhir:display "None"@en ],
@@ -350,10 +350,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_02_03> a qo:Question ;
     rdfs:label "Can you describe in more detail what changed because of <answer_KPNI_Timeline_02_02>?"@en ;
     rdfs:comment "Please provide some more details"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:160476009 ; # Social / personal history observable (observable entity)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ;
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -373,10 +373,10 @@
 
 <https://pods.faqir.org/section_KPNI_Timeline_03> a qo:Section ;
     rdfs:label "How it is now"@en ;
-    dcterms:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     #rdfs:comment ""@en ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_KPNI_Timeline_03_01> ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
@@ -399,10 +399,10 @@
 
 <https://pods.faqir.org/question_KPNI_Timeline_03_01> a qo:Question ;
     rdfs:label "You said, <answer_KPNI_Timeline_02_02> had a big impact on you in the past. How is that today?"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:273807008 ; # Sickness impact profile (assessment scale)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "0" ;
             fhir:display "None"@en ],
@@ -455,10 +455,10 @@
 
 <https://pods.faqir.org/section_KPNI_Timeline_04> a qo:Section ;
     rdfs:label "Better periods"@en ;
-    dcterms:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     #rdfs:comment ""@en ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_KPNI_Timeline_04_01>,
         <https://pods.faqir.org/orderedquestion_KPNI_Timeline_04_02>,
@@ -484,10 +484,10 @@
 
 <https://pods.faqir.org/question_KPNI_Timeline_04_01> a qo:Question ;
     rdfs:label "Was there a time after the <answer_KPNI_Timeline_01_01_v02> started to get better?"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:263703002 ; # Changed status (qualifier value)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "0" ;
             fhir:display "Yes"@en ],
@@ -508,10 +508,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_04_02> a qo:Question ;
     rdfs:label "When do you estimate this was?"@en ;
     rdfs:comment "If you don't know the exact date, a rough estimate of when it happened is fine too."@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:385652002 ; # Started (qualifier value)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#dateTime> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#dateTime> ; 
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -526,10 +526,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_04_03_v01> a qo:Question ;
     rdfs:label "Can you describe in more detail what changed, how things improved?"@en ;
     rdfs:comment "E.g., 'I went on holiday and did a lot of walking.'"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:160476009 ; # Social / personal history observable (observable entity)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ; 
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -537,10 +537,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_04_03_v02> a qo:Question ;
     rdfs:label "What do you think was different when you felt better compared with how you usually feel?"@en ;
     rdfs:comment "Can you describe this in some more detail, please? E.g., 'More physical activity and less stress at work.'"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:160476009 ; # Social / personal history observable (observable entity)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ; 
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -560,10 +560,10 @@
 
 <https://pods.faqir.org/section_KPNI_Timeline_05> a qo:Section ;
     rdfs:label "What you've tried"@en ;
-    dcterms:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     #rdfs:comment ""@en ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_KPNI_Timeline_05_01> ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
@@ -586,10 +586,10 @@
 
 <https://pods.faqir.org/question_KPNI_Timeline_05_01> a qo:Question ;
     rdfs:label "What have you tried to solve this issue?"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:273248003 ; # Action (attribute)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ;
     qo:multivalued true ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -609,10 +609,10 @@
 
 <https://pods.faqir.org/section_KPNI_Timeline_06> a qo:Section ;
     rdfs:label "Around that time"@en ;
-    dcterms:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
-    dcterms:creator <https://kpnibelgium.com/> ;
-    owl:versionInfo "2.0.0" ;
+    dct:created "2026-10-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-11-19T14:03:38.431356+00:00"^^xsd:dateTime ;
+    dct:creator <https://kpnibelgium.com/> ;
+    saref:hasVersion "2.0.0" ;
     #rdfs:comment ""@en ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_KPNI_Timeline_06_01>,
         <https://pods.faqir.org/orderedquestion_KPNI_Timeline_06_02>,
@@ -638,10 +638,10 @@
 
 <https://pods.faqir.org/question_KPNI_Timeline_06_01> a qo:Question ;
     rdfs:label "Were there other things that happened around the same time, such as big changes or other health issues?"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:160476009 ; # Social / personal history observable (observable entity)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "0" ;
             fhir:display "Yes"@en ],
@@ -662,10 +662,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_06_02> a qo:Question ;
     rdfs:label "What's the main health issue you would like help with?"@en ;
     rdfs:comment "For example: Lower back pain, tiredness, loss of energy"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:55607006 ; # Problem (finding)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ;
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -680,10 +680,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_06_03> a qo:Question ;
     rdfs:label "Can you describe this is some more detail please?"@en ;
     rdfs:comment "Please provide more details"@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:55607006 ; # Problem (finding)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#string> ;
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#string> ;
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 
@@ -698,10 +698,10 @@
 <https://pods.faqir.org/question_KPNI_Timeline_06_04> a qo:Question ;
     rdfs:label "When do you estimate this was?"@en ;
     rdfs:comment "If you don't know the exact date, a rough estimate of when it happened is fine too."@en ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     qo:tag snomed:385652002 ; # Started (qualifier value)
-    dcterms:creator <https://kpnibelgium.com/> ;
-    prov:type <http://hl7.org/fhir/item-type#dateTime> ; 
+    dct:creator <https://kpnibelgium.com/> ;
+    dct:type <http://hl7.org/fhir/item-type#dateTime> ; 
     qo:multivalued false ;
     prov:hadPrimarySource <https://www.figma.com/design/EWqbHM9gbVVELrEgiPjKvx/KPNI---WIP?node-id=51-25121&p=f&t=76BzvbEW7bydIiGQ-0> ;
     prov:wasGeneratedBy <https://pods.faqir.org/kpni-design> . 

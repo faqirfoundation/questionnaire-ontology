@@ -23,42 +23,44 @@ URI: [qo:OrderedSection](https://ns.faqir.org/q-o#OrderedSection)
       ProvEntity <|-- QoOrderedSection
         click ProvEntity href "../ProvEntity"
       
-      QoOrderedSection : dcterms_created
+      QoOrderedSection : dct_created
         
-      QoOrderedSection : dcterms_creator
+      QoOrderedSection : dct_creator
         
           
     
         
         
-        QoOrderedSection --> "*" FoafAgent : dcterms_creator
+        QoOrderedSection --> "*" FoafAgent : dct_creator
         click FoafAgent href "../FoafAgent"
     
 
         
-      QoOrderedSection : dcterms_hasPart
+      QoOrderedSection : dct_hasPart
         
           
     
         
         
-        QoOrderedSection --> "*" OwlThing : dcterms_hasPart
+        QoOrderedSection --> "*" OwlThing : dct_hasPart
         click OwlThing href "../OwlThing"
     
 
         
-      QoOrderedSection : dcterms_isPartOf
+      QoOrderedSection : dct_isPartOf
         
           
     
         
         
-        QoOrderedSection --> "*" OwlThing : dcterms_isPartOf
+        QoOrderedSection --> "*" OwlThing : dct_isPartOf
         click OwlThing href "../OwlThing"
     
 
         
-      QoOrderedSection : dcterms_modified
+      QoOrderedSection : dct_modified
+        
+      QoOrderedSection : dct_type
         
       QoOrderedSection : fhir_status
         
@@ -70,8 +72,6 @@ URI: [qo:OrderedSection](https://ns.faqir.org/q-o#OrderedSection)
         click SarefPropertyValue href "../SarefPropertyValue"
     
 
-        
-      QoOrderedSection : owl_versionInfo
         
       QoOrderedSection : prov_generatedAtTime
         
@@ -85,8 +85,6 @@ URI: [qo:OrderedSection](https://ns.faqir.org/q-o#OrderedSection)
         click ProvEntity href "../ProvEntity"
     
 
-        
-      QoOrderedSection : prov_type
         
       QoOrderedSection : prov_wasAttributedTo
         
@@ -164,6 +162,8 @@ URI: [qo:OrderedSection](https://ns.faqir.org/q-o#OrderedSection)
     
 
         
+      QoOrderedSection : saref_hasVersion
+        
       
 ```
 
@@ -188,17 +188,17 @@ URI: [qo:OrderedSection](https://ns.faqir.org/q-o#OrderedSection)
 | [qo_temporalValidity](qo_temporalValidity.md) | 1 <br/> [TimeDuration](TimeDuration.md) | Defines the time extent following generation during which a recorded answer r... | direct |
 | [qo_conditionalValidity](qo_conditionalValidity.md) | 0..1 <br/> [String](String.md) | A machine-readable rule statement defining an intervening event or state chan... | direct |
 | [prov_wasAttributedTo](prov_wasAttributedTo.md) | * <br/> [FoafAgent](FoafAgent.md) | Attribution is the ascribing of an entity to an agent | [ProvEntity](ProvEntity.md) |
-| [dcterms_created](dcterms_created.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was created | [ProvEntity](ProvEntity.md) |
-| [dcterms_modified](dcterms_modified.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was last updated | [ProvEntity](ProvEntity.md) |
-| [prov_type](prov_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The attribute prov:type provides further typing information for any construct... | [ProvEntity](ProvEntity.md) |
-| [dcterms_hasPart](dcterms_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [ProvEntity](ProvEntity.md) |
-| [dcterms_isPartOf](dcterms_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | [ProvEntity](ProvEntity.md) |
+| [dct_created](dct_created.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was created | [ProvEntity](ProvEntity.md) |
+| [dct_modified](dct_modified.md) | 0..1 <br/> [Datetime](Datetime.md) | The date and time when the entity was last updated | [ProvEntity](ProvEntity.md) |
+| [dct_type](dct_type.md) | * <br/> [Uriorcurie](Uriorcurie.md) | The nature or genre of the resource | [ProvEntity](ProvEntity.md) |
+| [dct_hasPart](dct_hasPart.md) | * <br/> [OwlThing](OwlThing.md) | A related resource that is included either physically or logically in the des... | [ProvEntity](ProvEntity.md) |
+| [dct_isPartOf](dct_isPartOf.md) | * <br/> [OwlThing](OwlThing.md) | A related resource in which the described resource is physically or logically... | [ProvEntity](ProvEntity.md) |
 | [prov_generatedAtTime](prov_generatedAtTime.md) | * <br/> [Datetime](Datetime.md) | The time at which an entity was completely created and is available for use | [ProvEntity](ProvEntity.md) |
 | [fhir_status](fhir_status.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | A code specifying the state of the observation/procedure/questionnaire | [ProvEntity](ProvEntity.md) |
-| [dcterms_creator](dcterms_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | [ProvEntity](ProvEntity.md) |
+| [dct_creator](dct_creator.md) | * <br/> [FoafAgent](FoafAgent.md) | An entity responsible for making the resource | [ProvEntity](ProvEntity.md) |
 | [saref_hasProperty](saref_hasProperty.md) | * <br/> [SarefProperty](SarefProperty.md) | Links a feature kind or a feature of interest to one of its properties | [ProvEntity](ProvEntity.md) |
 | [saref_hasPropertyValue](saref_hasPropertyValue.md) | * <br/> [SarefPropertyValue](SarefPropertyValue.md) | Links a feature kind, a feature of interest, or a property of interest, to a ... | [ProvEntity](ProvEntity.md) |
-| [owl_versionInfo](owl_versionInfo.md) | 0..1 <br/> [String](String.md) | An owl:versionInfo statement generally has as its object a string giving info... | [OwlThing](OwlThing.md) |
+| [saref_hasVersion](saref_hasVersion.md) | 0..1 <br/> [String](String.md) | Links some entity (e | [OwlThing](OwlThing.md) |
 | [rdfs_label](rdfs_label.md) | 1..* <br/> [String](String.md) | human-readable version of a resource's name | [OwlThing](OwlThing.md) |
 | [rdfs_comment](rdfs_comment.md) | 1..* <br/> [String](String.md) | A textual comment helps clarify the meaning of RDF classes and properties | [OwlThing](OwlThing.md) |
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | * <br/> [ProvEntity](ProvEntity.md) | A primary source for a topic refers to something produced by some agent with ... | [OwlThing](OwlThing.md) |
@@ -304,7 +304,7 @@ attributes:
       index.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    is_a: dcterms_hasPart
+    is_a: dct_hasPart
     domain: qo_OrderedSection
     slot_uri: qo:section
     alias: qo_section
@@ -397,34 +397,33 @@ attributes:
     range: foaf_Agent
     required: false
     multivalued: true
-  dcterms_created:
-    name: dcterms_created
+  dct_created:
+    name: dct_created
     description: The date and time when the entity was created.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:created
-    alias: dcterms_created
+    slot_uri: dct:created
+    alias: dct_created
     owner: qo_OrderedSection
     domain_of:
     - prov_Entity
     range: datetime
     required: false
-  dcterms_modified:
-    name: dcterms_modified
+  dct_modified:
+    name: dct_modified
     description: The date and time when the entity was last updated.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:modified
-    alias: dcterms_modified
+    slot_uri: dct:modified
+    alias: dct_modified
     owner: qo_OrderedSection
     domain_of:
     - prov_Entity
     range: datetime
     required: false
-  prov_type:
-    name: prov_type
-    description: The attribute prov:type provides further typing information for any
-      construct with an optional set of attribute-value pairs.
+  dct_type:
+    name: dct_type
+    description: The nature or genre of the resource.
     from_schema: https://ns.faqir.org/q-o
     exact_mappings:
     - rdf:type
@@ -432,8 +431,8 @@ attributes:
     narrow_mappings:
     - schema:procedureType
     rank: 1000
-    slot_uri: prov:type
-    alias: prov_type
+    slot_uri: dct:type
+    alias: dct_type
     owner: qo_OrderedSection
     domain_of:
     - foaf_Agent
@@ -442,37 +441,37 @@ attributes:
     range: uriorcurie
     required: false
     multivalued: true
-  dcterms_hasPart:
-    name: dcterms_hasPart
+  dct_hasPart:
+    name: dct_hasPart
     description: A related resource that is included either physically or logically
       in the described resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:hasPart
-    alias: dcterms_hasPart
+    slot_uri: dct:hasPart
+    alias: dct_hasPart
     owner: qo_OrderedSection
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_isPartOf
+    inverse: dct_isPartOf
     range: owl_Thing
     required: false
     multivalued: true
-  dcterms_isPartOf:
-    name: dcterms_isPartOf
+  dct_isPartOf:
+    name: dct_isPartOf
     description: A related resource in which the described resource is physically
       or logically included.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:isPartOf
-    alias: dcterms_isPartOf
+    slot_uri: dct:isPartOf
+    alias: dct_isPartOf
     owner: qo_OrderedSection
     domain_of:
     - foaf_Agent
     - sulo_Process
     - prov_Entity
-    inverse: dcterms_hasPart
+    inverse: dct_hasPart
     range: owl_Thing
     required: false
     multivalued: true
@@ -511,13 +510,13 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  dcterms_creator:
-    name: dcterms_creator
+  dct_creator:
+    name: dct_creator
     description: An entity responsible for making the resource.
     from_schema: https://ns.faqir.org/q-o
     rank: 1000
-    slot_uri: dcterms:creator
-    alias: dcterms_creator
+    slot_uri: dct:creator
+    alias: dct_creator
     owner: qo_OrderedSection
     domain_of:
     - foaf_Agent
@@ -563,19 +562,14 @@ attributes:
     multivalued: true
     inlined: true
     inlined_as_list: true
-  owl_versionInfo:
-    name: owl_versionInfo
-    description: An owl:versionInfo statement generally has as its object a string
-      giving information about this version, for example RCS/CVS keywords. This statement
-      does not contribute to the logical meaning of the ontology other than that given
-      by the RDF(S) model theory.
+  saref_hasVersion:
+    name: saref_hasVersion
+    description: Links some entity (e.g., a device) to its version.
     from_schema: https://ns.faqir.org/q-o
-    close_mappings:
-    - saref:hasVersion
     rank: 1000
     domain: owl_Thing
-    slot_uri: owl:versionInfo
-    alias: owl_versionInfo
+    slot_uri: saref:hasVersion
+    alias: saref_hasVersion
     owner: qo_OrderedSection
     domain_of:
     - owl_Thing

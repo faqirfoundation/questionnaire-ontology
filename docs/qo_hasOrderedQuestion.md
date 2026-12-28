@@ -15,7 +15,7 @@ Alias: qo_hasOrderedQuestion
 
 ## Inheritance
 
-* [dcterms_hasPart](dcterms_hasPart.md)
+* [dct_hasPart](dct_hasPart.md)
     * **qo_hasOrderedQuestion**
 
 
@@ -27,8 +27,8 @@ Alias: qo_hasOrderedQuestion
 
 | Name | Description | Modifies Slot |
 | --- | --- | --- |
-| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  yes  |
 | [QoQuestionnaire](QoQuestionnaire.md) | A structured, reusable instrument or template composed of ordered items desig... |  yes  |
+| [QoSection](QoSection.md) | A logical grouping or thematic partition of items within a structured survey ... |  yes  |
 
 
 
@@ -84,7 +84,7 @@ from_schema: https://ns.faqir.org/q-o
 narrow_mappings:
 - fhir:Questionnaire.item.where(type='question')
 rank: 1000
-is_a: dcterms_hasPart
+is_a: dct_hasPart
 slot_uri: qo:hasOrderedQuestion
 alias: qo_hasOrderedQuestion
 domain_of:

@@ -17,7 +17,7 @@ contributors:
   - https://orcid.org/0000-0003-0858-6651
 
 prefixes:
-  dcterms: http://purl.org/dc/terms/
+  dct: http://purl.org/dc/terms/
   fhir: http://hl7.org/fhir/
   foaf: http://xmlns.com/foaf/0.1/
   omop: https://www.ohdsi.org/data-standardization/
@@ -169,7 +169,7 @@ classes:
     class_uri: owl:Thing
     imported_from: owl
     slots:
-      - owl_versionInfo
+      - saref_hasVersion
       - rdfs_label
       - rdfs_comment
       #Provenance graph 
@@ -190,12 +190,12 @@ classes:
     mappings:
       - prov:Agent
     slots:
-      - prov_type
-      - dcterms_hasPart
-      - dcterms_isPartOf 
+      - dct_type
+      - dct_hasPart
+      - dct_isPartOf 
       - prov_generatedAtTime
       - fhir_status
-      - dcterms_creator
+      - dct_creator
       - saref_hasProperty
       - saref_hasPropertyValue
       
@@ -227,11 +227,11 @@ classes:
     mappings:
       - prov:Activity
     slots:
-      - prov_type
-      - dcterms_hasPart
-      - dcterms_isPartOf 
+      - dct_type
+      - dct_hasPart
+      - dct_isPartOf 
       - fhir_status
-      - dcterms_creator
+      - dct_creator
       - saref_hasProperty
       - saref_hasPropertyValue
       - prov_startedAtTime
@@ -258,14 +258,14 @@ classes:
         - sulo:Object
     slots:
         - prov_wasAttributedTo
-        - dcterms_created
-        - dcterms_modified
-        - prov_type
-        - dcterms_hasPart
-        - dcterms_isPartOf 
+        - dct_created
+        - dct_modified
+        - dct_type
+        - dct_hasPart
+        - dct_isPartOf 
         - prov_generatedAtTime
         - fhir_status
-        - dcterms_creator
+        - dct_creator
         - saref_hasProperty
         - saref_hasPropertyValue
           
@@ -463,23 +463,23 @@ classes:
       - qo_temporalValidity
       - qo_conditionalValidity
     slot_usage:
-      dcterms_created:
+      dct_created:
         description: "The date and time when the questionnaire was created."
         required: true
-      dcterms_modified:
+      dct_modified:
         description: "The date and time when the questionnaire was last updated."
         required: true
         mappings:
           - prov:endedAtTime
           - fhir:Questionnaire.date
-      dcterms_creator:
+      dct_creator:
         description: "The Organization that has created this Questionnaire."
         range: prov_Organization
         required: true
         multivalued: true
         mappings:
           - fhir:Questionnaire.author
-      dcterms_isPartOf:
+      dct_isPartOf:
         description: "Process this questionnaire is part of." 
         range: sulo_Process #fhir:Procedure, phro:CareProcess, sphn:HealthEncounter
         required: false
@@ -538,7 +538,7 @@ classes:
       - qo_conditionalValidity
       - fhir_status
     slot_usage:
-      dcterms_creator:
+      dct_creator:
         range: prov_Organization
         required: true
         mappings:
@@ -618,11 +618,11 @@ classes:
         required: false
         slot_uri: qo:intervalParams
     slot_usage:
-      prov_type:
+      dct_type:
         description: "Type of the question (e.g., choice, openChoice, numberInterval, decimal, dateTime, text). Determines valid answers."
         range: qo_QuestionType
         required: true
-      dcterms_creator:
+      dct_creator:
         range: prov_Organization
         required: true
     slots:
@@ -631,31 +631,31 @@ classes:
       - qo_temporalValidity
       - qo_conditionalValidity
     rules:
-      - description: "If prov_type is 'choice' or 'openChoice', codingParams is required."
+      - description: "If dct_type is 'choice' or 'openChoice', codingParams is required."
         preconditions:
           slot_conditions:
-            prov_type:
-              equals_string_in: ["choice", "openChoice"]  # Only validate if prov_type is 'choice' or 'openChoice'
+            dct_type:
+              equals_string_in: ["choice", "openChoice"]  # Only validate if dct_type is 'choice' or 'openChoice'
         postconditions:
           slot_conditions:
             qo_codingParams:
               required: true
-      - description: "If prov_type is 'numberInterval', numericalParams and intervalParams are required."
+      - description: "If dct_type is 'numberInterval', numericalParams and intervalParams are required."
         preconditions:
           slot_conditions:
-            prov_type:
-              equals_string_in: ["numberInterval"]  # Only validate if prov_type is 'numberInterval'
+            dct_type:
+              equals_string_in: ["numberInterval"]  # Only validate if dct_type is 'numberInterval'
         postconditions:
           slot_conditions:
             qo_numericalParams:
               required: true
             qo_intervalParams:
               required: true
-      - description: "If prov_type is 'decimal', numericalParams is required."
+      - description: "If dct_type is 'decimal', numericalParams is required."
         preconditions:
           slot_conditions:
-            prov_type:
-              equals_string_in: ["decimal"]  # Only validate if prov_type is 'decimal'
+            dct_type:
+              equals_string_in: ["decimal"]  # Only validate if dct_type is 'decimal'
         postconditions:
           slot_conditions:
             qo_numericalParams:
@@ -669,17 +669,17 @@ classes:
     is_a: prov_Entity
     class_uri: qo:QuestionnaireResponse
     slot_usage:
-      dcterms_created:
+      dct_created:
         description: "The date and time when the questionnaire response was created (when the questionnaire starts to be answered, not when it's finished)."
         required: true
         mappings:
           - fhir:QuestionnaireResponse.authored
-      dcterms_modified:
+      dct_modified:
         description: "The date and time when the questionnaire response was last updated."
         required: true
         mappings:
            - prov:endedAtTime
-      dcterms_isPartOf:
+      dct_isPartOf:
         description: "Process this questionnaire response instance is part of." 
         range: sulo_Process
         required: false
@@ -764,43 +764,43 @@ slots:
     multivalued: true
     slot_uri: rdfs:comment
 
-  owl_versionInfo:
-    description: "An owl:versionInfo statement generally has as its object a string giving information about this version, for example RCS/CVS keywords. This statement does not contribute to the logical meaning of the ontology other than that given by the RDF(S) model theory."
+  saref_hasVersion:
+    description: "Links some entity (e.g., a device) to its version."
     domain: owl_Thing
     range: string
     required: false
     multivalued: false
-    slot_uri: owl:versionInfo
-    close_mappings:
-      - saref:hasVersion
+    slot_uri: saref:hasVersion
 
-  dcterms_isPartOf:
+  dct_isPartOf:
     description: "A related resource in which the described resource is physically or logically included."
     range: owl_Thing
     required: false
     multivalued: true
-    slot_uri: dcterms:isPartOf
-    inverse: dcterms_hasPart
+    slot_uri: dct:isPartOf
+    inverse: dct_hasPart
 
-  dcterms_hasPart:
+  dct_hasPart:
     description: "A related resource that is included either physically or logically in the described resource."
     range: owl_Thing
     required: false
     multivalued: true
-    slot_uri: dcterms:hasPart
-    inverse: dcterms_isPartOf
+    slot_uri: dct:hasPart
+    inverse: dct_isPartOf
 
-  prov_type:
-    description: "The attribute prov:type provides further typing information for any construct with an optional set of attribute-value pairs."
+  dct_type:
+    description: "The nature or genre of the resource."
     range: uriorcurie
     required: false
     multivalued: true
-    slot_uri: prov:type
+    slot_uri: dct:type
     narrow_mappings: 
       - schema:procedureType
     exact_mappings:
       - rdf:type
       - sphn:hasTypeCode
+    close_mappings:
+      - prov:type
 
   fhir_status:
     description: "A code specifying the state of the observation/procedure/questionnaire... Generally, this will be the in-progress or completed state."
@@ -809,12 +809,12 @@ slots:
     multivalued: true
     slot_uri: fhir:resource-status
 
-  dcterms_creator:
+  dct_creator:
     description: "An entity responsible for making the resource."
     range: foaf_Agent
     required: false
     multivalued: true
-    slot_uri: dcterms:creator
+    slot_uri: dct:creator
   
   saref_hasProperty:
     description: "Links a feature kind or a feature of interest to one of its properties."
@@ -924,17 +924,17 @@ slots:
     mappings:
       - sphn:hasDuration
        
-  dcterms_created:
+  dct_created:
       description: "The date and time when the entity was created."
       range: datetime
       required: false
-      slot_uri: dcterms:created
+      slot_uri: dct:created
       
-  dcterms_modified:
+  dct_modified:
       description: "The date and time when the entity was last updated."
       range: datetime
       required: false
-      slot_uri: dcterms:modified
+      slot_uri: dct:modified
 
   # =============================================================================
   # Value & Unit Slots
@@ -1031,7 +1031,7 @@ slots:
 
   qo_question:
     description: "Identifies the specific inquiry item referenced at a given positional index."
-    is_a: dcterms_hasPart
+    is_a: dct_hasPart
     domain: qo_OrderedQuestion
     range: qo_Question
     required: true
@@ -1041,7 +1041,7 @@ slots:
   # Questionnaire relationships
   qo_hasOrderedQuestion:
     description: "Associates a survey container or group with a sequence-indexed wrapper holding an individual inquiry item."
-    is_a: dcterms_hasPart
+    is_a: dct_hasPart
     range: qo_OrderedQuestion
     multivalued: true
     inlined_as_list: true # Critical for ordered list
@@ -1052,7 +1052,7 @@ slots:
 
   qo_hasOrderedSection:
     description: "Associates a survey container or group with a sequence-indexed wrapper holding a nested thematic subgroup."
-    is_a: dcterms_hasPart
+    is_a: dct_hasPart
     range: qo_OrderedSection
     multivalued: true
     inlined_as_list: true # Critical for ordered list
@@ -1064,7 +1064,7 @@ slots:
   # OrderedSection relationships
   qo_section:
     description: "Identifies the specific thematic grouping referenced at a given positional index."
-    is_a: dcterms_hasPart
+    is_a: dct_hasPart
     domain: qo_OrderedSection
     range: qo_Section
     required: true

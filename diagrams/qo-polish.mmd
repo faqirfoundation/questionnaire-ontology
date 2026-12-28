@@ -5,13 +5,13 @@ direction TB
     %% UPPER / PROVENANCE CORE
     %% ==========================================
     class prov_Entity {
-        +owl:versionInfo string
+        +saref:hasVersion string
         +rdfs:label string
         +rdfs:comment string
         +prov:wasGeneratedBy uriorcurie
-        +dcterms:created datetime
-        +dcterms:modified datetime
-        +prov:type uriorcurie
+        +dct:created datetime
+        +dct:modified datetime
+        +dct:type uriorcurie
     }
 
     class saref_PropertyValue {
@@ -49,7 +49,7 @@ direction TB
 
     class qo_Question {
         +qo:tag string
-        +prov:type QuestionType
+        +dct:type QuestionType
         +qo:multivalued bool
         +qo:codingOrdinal bool
     }

@@ -15,7 +15,7 @@ Alias: qo_section
 
 ## Inheritance
 
-* [dcterms_hasPart](dcterms_hasPart.md)
+* [dct_hasPart](dct_hasPart.md)
     * **qo_section**
 
 
@@ -82,7 +82,7 @@ description: Identifies the specific thematic grouping referenced at a given pos
   index.
 from_schema: https://ns.faqir.org/q-o
 rank: 1000
-is_a: dcterms_hasPart
+is_a: dct_hasPart
 domain: qo_OrderedSection
 slot_uri: qo:section
 alias: qo_section

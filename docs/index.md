@@ -48,11 +48,12 @@ Name: Questionnaire-Ontology
 | Slot | Description |
 | --- | --- |
 | [code](code.md) | The code representing the value (e |
-| [dcterms_created](dcterms_created.md) | The date and time when the entity was created |
-| [dcterms_creator](dcterms_creator.md) | An entity responsible for making the resource |
-| [dcterms_hasPart](dcterms_hasPart.md) | A related resource that is included either physically or logically in the des... |
-| [dcterms_isPartOf](dcterms_isPartOf.md) | A related resource in which the described resource is physically or logically... |
-| [dcterms_modified](dcterms_modified.md) | The date and time when the entity was last updated |
+| [dct_created](dct_created.md) | The date and time when the entity was created |
+| [dct_creator](dct_creator.md) | An entity responsible for making the resource |
+| [dct_hasPart](dct_hasPart.md) | A related resource that is included either physically or logically in the des... |
+| [dct_isPartOf](dct_isPartOf.md) | A related resource in which the described resource is physically or logically... |
+| [dct_modified](dct_modified.md) | The date and time when the entity was last updated |
+| [dct_type](dct_type.md) | The nature or genre of the resource |
 | [denominator](denominator.md) |  |
 | [display](display.md) | The human-readable display text for the code (e |
 | [fhir_referenceRange](fhir_referenceRange.md) | Guidance on how to interpret the value by comparison to a normal or recommend... |
@@ -73,7 +74,6 @@ Name: Questionnaire-Ontology
 | [numerator](numerator.md) |  |
 | [numericalPrecision](numericalPrecision.md) | The precision of the quantitative value, e |
 | [numericalUnit](numericalUnit.md) | The unit of measure for the quantitative value, from UCUM standard |
-| [owl_versionInfo](owl_versionInfo.md) | An owl:versionInfo statement generally has as its object a string giving info... |
 | [prov_atTime](prov_atTime.md) | The time at which an InstantaneousEvent occurred |
 | [prov_endedAtTime](prov_endedAtTime.md) | The time at which an activity ended |
 | [prov_generated](prov_generated.md) | Generation is the completion of production of a new entity by an activity |
@@ -81,7 +81,6 @@ Name: Questionnaire-Ontology
 | [prov_hadPrimarySource](prov_hadPrimarySource.md) | A primary source for a topic refers to something produced by some agent with ... |
 | [prov_qualifiedAttribution](prov_qualifiedAttribution.md) | Attribution is the ascribing of an entity to an agent |
 | [prov_startedAtTime](prov_startedAtTime.md) | The time at which an activity started |
-| [prov_type](prov_type.md) | The attribute prov:type provides further typing information for any construct... |
 | [prov_wasAttributedTo](prov_wasAttributedTo.md) | Attribution is the ascribing of an entity to an agent |
 | [prov_wasGeneratedBy](prov_wasGeneratedBy.md) | Generation is the completion of production of a new entity by an activity |
 | [qo_answerValue](qo_answerValue.md) | The recorded literal payload (numeric scalar, textual/coded string, or timest... |
@@ -111,6 +110,7 @@ Name: Questionnaire-Ontology
 | [saref_hasProperty](saref_hasProperty.md) | Links a feature kind or a feature of interest to one of its properties |
 | [saref_hasPropertyValue](saref_hasPropertyValue.md) | Links a feature kind, a feature of interest, or a property of interest, to a ... |
 | [saref_hasValue](saref_hasValue.md) | Value of a property value expressed as an RDF literal |
+| [saref_hasVersion](saref_hasVersion.md) | Links some entity (e |
 | [saref_isMeasuredIn](saref_isMeasuredIn.md) | A relationship identifying the unit of measure used for a certain entity |
 | [saref_isValueOfProperty](saref_isValueOfProperty.md) | Links a property value to the property or property of interest it is a value ... |
 | [time_hasDuration](time_hasDuration.md) | Duration of a temporal entity, expressed as a scaled value or nominal value |

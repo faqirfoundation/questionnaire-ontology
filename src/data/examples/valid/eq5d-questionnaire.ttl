@@ -1,5 +1,5 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix fhir: <http://hl7.org/fhir/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix omop: <https://www.ohdsi.org/data-standardization/> .
@@ -26,10 +26,10 @@
 # =============================================================================
 <https://pods.faqir.org/questionnaire_EQ_5D_5L> a qo:Questionnaire ;
     rdfs:label "EQ-5D-5L" ;
-    dcterms:created "2009-01-01T11:52:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2019-09-01T11:52:00+00:00"^^xsd:dateTime ;
-    dcterms:creator "https://euroqol.org/" ;
-    owl:versionInfo "3.0" ;
+    dct:created "2009-01-01T11:52:00+00:00"^^xsd:dateTime ;
+    dct:modified "2019-09-01T11:52:00+00:00"^^xsd:dateTime ;
+    dct:creator "https://euroqol.org/" ;
+    saref:hasVersion "3.0" ;
     rdfs:comment "EQ-5D is a standardised measure of health status developed by the EuroQol Group to provide a simple, generic measure of health for clinical and economic appraisal." ;
     qo:hasOrderedQuestion <https://pods.faqir.org/orderedquestion_EQ_5D_5L_01>,
         <https://pods.faqir.org/orderedquestion_EQ_5D_5L_02>,
@@ -60,8 +60,8 @@
 <https://pods.faqir.org/question_EQ_5D_5L_01> a qo:Question ;
     rdfs:label "MOBILITY. Please tick the ONE box that best describes your health TODAY." ;
     qo:tag "q_EQ_5D_5L_01";
-    dcterms:creator <https://euroqol.org/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://euroqol.org/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "3" ;
             fhir:display "I have moderate problems in walking about" ],
@@ -94,8 +94,8 @@
 <https://pods.faqir.org/question_EQ_5D_5L_02> a qo:Question ;
     rdfs:label "SELF-CARE. Please tick the ONE box that best describes your health TODAY." ;
     qo:tag "q_EQ_5D_5L_02";
-    dcterms:creator <https://euroqol.org/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://euroqol.org/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "3" ;
             fhir:display "I have moderate problems washing or dressing myself" ],
@@ -126,8 +126,8 @@
 <https://pods.faqir.org/question_EQ_5D_5L_03> a qo:Question ;
     rdfs:label "USUAL ACTIVITIES (e.g. work, study, housework, family or leisure activities). Please tick the ONE box that best describes your health TODAY." ;
     qo:tag "q_EQ_5D_5L_03";
-    dcterms:creator <https://euroqol.org/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://euroqol.org/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "3" ;
             fhir:display "I have moderate problems doing my usual activities" ],
@@ -158,8 +158,8 @@
 <https://pods.faqir.org/question_EQ_5D_5L_04> a qo:Question ;
     rdfs:label "PAIN / DISCOMFORT. Please tick the ONE box that best describes your health TODAY." ;
     qo:tag "q_EQ_5D_5L_04" ;
-    dcterms:creator <https://euroqol.org/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://euroqol.org/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "5" ;
             fhir:display "I have extreme pain or discomfort" ],
@@ -190,8 +190,8 @@
 <https://pods.faqir.org/question_EQ_5D_5L_05> a qo:Question ;
     rdfs:label "ANXIETY / DEPRESSION. Please tick the ONE box that best describes your health TODAY." ;
     qo:tag "q_EQ_5D_5L_05" ;
-    dcterms:creator <https://euroqol.org/> ;
-    prov:type <http://hl7.org/fhir/item-type#coding> ;
+    dct:creator <https://euroqol.org/> ;
+    dct:type <http://hl7.org/fhir/item-type#coding> ;
     qo:codingParams [ a fhir:Coding ;
             fhir:code "5" ;
             fhir:display "I am extremely anxious or depressed" ],
@@ -227,8 +227,8 @@
             Mark an X on the scale to indicate how your health is TODAY.
             Now, please write the number you marked on the scale.""" ;                                
     qo:tag "q_EQ_5D_5L_EQ_VAS" ;
-    dcterms:creator <https://euroqol.org/> ;
-    prov:type <http://hl7.org/fhir/item-type#decimal> ;
+    dct:creator <https://euroqol.org/> ;
+    dct:type <http://hl7.org/fhir/item-type#decimal> ;
     qo:intervalParams <https://pods.faqir.org/interval-0-100-health> ;                    
     qo:numericalParams <https://pods.faqir.org/0-precision> ;
     prov:hadPrimarySource <https://euroqol.org/information-and-support/euroqol-instruments/eq-5d-5l/> ;
@@ -240,8 +240,8 @@
 <https://pods.faqir.org/response_EQ_5D_5L_01> a qo:QuestionnaireResponse ;
     rdfs:label "EQ-5D-5L 3.0 response by patient123" ;
     qo:responds <https://pods.faqir.org/questionnaire_EQ_5D_5L> ;
-    dcterms:created "2025-07-11T10:35:00+00:00"^^xsd:dateTime ;
-    dcterms:modified "2026-09-29T17:06:00+00:00"^^xsd:dateTime ;
+    dct:created "2025-07-11T10:35:00+00:00"^^xsd:dateTime ;
+    dct:modified "2026-09-29T17:06:00+00:00"^^xsd:dateTime ;
     prov:wasAttributedTo <https://pods.faqir.org/patient123> ;
     qo:hasAnswer <https://pods.faqir.org/answer_EQ_5D_5L_01_a01>,
         <https://pods.faqir.org/answer_EQ_5D_5L_02_a01>,
@@ -250,7 +250,7 @@
         <https://pods.faqir.org/answer_EQ_5D_5L_05_a01>,
         <https://pods.faqir.org/answer_EQ_5D_5L_EQ_VAS_a01> ;
     fhir:status <https://pods.faqir.org/response_EQ_5D_5L_01-completed> ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     rdfs:comment "Example response to the EQ-5D-5L 3.0 questionnaire modelled in the FAQIR Questionnaire Ontology." ;
     prov:hadPrimarySource <https://github.com/faqirfoundation/questionnaire-ontology> ;
     prov:wasGeneratedBy <https://pods.faqir.org/swat4hcls-2027-ex> .
@@ -314,21 +314,21 @@
 # =============================================================================
 <https://pods.faqir.org/swat4hcls-2027-ex> a sulo:Process ;
     rdfs:label "Modelling of EQ-5D-5L 3.0" ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     rdfs:comment "Modelling of EQ-5D-5L 3.0 in FAQIR Q-O, included in the paper 'A Semantic Model for Reusable Questionnaires and Temporal Answer Validity in Healthcare', presented at SWAT4HCLS 2027" ;
     prov:startedAtTime "2026-09-11T17:00:00+00:00"^^xsd:dateTime ;
     prov:endedAtTime "2026-09-30T17:00:00+00:00"^^xsd:dateTime .
 
 <https://pods.faqir.org/1day> a time:Duration ;
     rdfs:label "One day duration" ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     rdfs:comment "Period of time of 1 day" ;
     saref:hasValue "1.0"^^xsd:float ;
     saref:isMeasuredIn ucum:d .
 
 <https://pods.faqir.org/interval-0-100-health> a phro:IntervalParams ;
     rdfs:label "Health Interval 0 to 100" ;
-    owl:versionInfo "1.0.0" ;
+    saref:hasVersion "1.0.0" ;
     rdfs:comment "Numerical health interval from 0 (worst health you can imagine) to 100 (best health you can imagine)" ;
     phro:maxLabel "The best health you can imagine" ;     
     phro:maxValue "100.0"^^xsd:float ;                    
